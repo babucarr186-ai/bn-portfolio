@@ -872,6 +872,31 @@ ${priceMarkup ? `              ${priceMarkup}${countdownMarkup}\n` : ''}        
 </html>`;
 }
 
+
+async function writeShopSearchIndex() {
+  const rows = [];
+  for (const { key, products } of pageConfigs) {
+    for (const product of products) {
+      if (product.sold || product.reserved || Number(product.stockRemaining ?? 1) <= 0) continue;
+      const variants = product.variants?.length ? product.variants : [null];
+      variants.forEach((variant, index) => {
+        if (variant?.sold || variant?.reserved || Number(variant?.stockRemaining ?? 1) <= 0) return;
+        const item = { ...product, ...variant };
+        const details = [item.storage, item.color, item.condition].filter(Boolean).join(' · ');
+        rows.push({
+          title: item.title,
+          details: details || item.subtitle || '',
+          keywords: variant ? details : [item.subtitle, item.productTitle].filter(Boolean).join(' '),
+          price: formatCurrency(item.price),
+          image: item.images?.[0] || '',
+          href: '..' + getProductPath(key, product) + (variant ? '?variant=' + index : ''),
+        });
+      });
+    }
+  }
+  await writeFile(resolve(projectRoot, 'public/models/shop-products.json'), JSON.stringify(rows), 'utf8');
+}
+
 async function generateProductPages() {
   const outRoot = resolve(projectRoot, 'public', productPathBase.replace(/^\/+/, ''));
   await rm(outRoot, { recursive: true, force: true });
@@ -919,6 +944,7 @@ export async function generateSeoSnippets() {
   }
 
   await generateProductPages();
+  await writeShopSearchIndex();
   // GitHub Pages ignores _redirects. Instant refresh pages also preserve old
   // product addresses on static hosts; Netlify serves the forced 301 instead.
   for (const [from, to] of Object.entries(redirects)) {

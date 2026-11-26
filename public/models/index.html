@@ -73,6 +73,25 @@
     }
     @media(max-width:350px){.shop-card:nth-child(2) img,.shop-card:nth-child(3) img,.shop-card:nth-child(5) img,.shop-card:nth-child(7) img{height:calc(100% - 100px)}}
     @media(prefers-reduced-motion:reduce){.shop-card{transition:none}}
+
+    .shop-search { max-width: 48rem; margin: 0 0 1.5rem; color: #101819; }
+    .shop-search label { display: block; margin-bottom: .45rem; font-size: .9rem; font-weight: 650; }
+    .shop-search-field { display: flex; align-items: center; gap: .7rem; padding: 0 .65rem 0 1rem; border: 1px solid #b8b9b8; border-radius: 16px; background: #fff; }
+    .shop-search-field:focus-within { outline: 2px solid #5940a0; outline-offset: 2px; }
+    .shop-search-field svg { flex: none; width: 1.1rem; color: #59536a; }
+    .shop-search-field input { flex: 1; min-width: 0; height: 3rem; padding: 0; background: transparent; border: 0; outline: 0; color: #16151b; font: inherit; font-size: 16px; }
+    .shop-search-field input::-webkit-search-cancel-button { display: none; }
+    .shop-search-field button { min-height: 44px; padding: 0 .5rem; background: transparent; border: 0; color: #543782; font: inherit; font-weight: 600; cursor: pointer; }
+    .shop-results { margin-bottom: 1.75rem; }
+    .shop-results p { font-size: .9rem; color: #45434b; }
+    .shop-results ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); padding: 0; margin: .75rem 0 0; gap: .6rem; list-style: none; }
+    .shop-results a { display: flex; align-items: center; gap: .85rem; height: 100%; box-sizing: border-box; background: #fff; padding: .8rem; color: #16151b; border: 1px solid #dededb; border-radius: 14px; text-decoration: none; }
+    .shop-results a:hover, .shop-results a:focus-visible { border-color: #7252a0; }
+    .shop-results img { width: 52px; height: 60px; border-radius: 8px; object-fit: contain; background: #f7f7f7; }
+    .shop-results small { display: block; margin-top: .25rem; line-height: 1.4; color: #57545e; }
+    .shop-results strong { line-height: 1.25; }
+    .shop-results b { display: block; margin-top: .3rem; font-size: .85rem; }
+    .shop-browse-title { font-size: 1.25rem; margin: 0 0 .8rem; }
   </style>
 </head>
 <body>
@@ -108,6 +127,20 @@
           <h1 id="shop-title">Shop All</h1>
           <p>Genuine Apple devices sourced from Germany.<br>Built on trust, not hype.</p>
         </div>
+
+        <form class="shop-search" role="search" id="shop-search" hidden>
+          <label for="shop-query">Search products</label>
+          <div class="shop-search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            <input id="shop-query" type="search" name="q" placeholder="Try iPhone 14 Pro or 128GB" autocomplete="off" enterkeyhint="search" aria-controls="shop-matches" />
+            <button type="button" id="shop-clear" hidden>Clear</button>
+          </div>
+        </form>
+        <div class="shop-results" hidden>
+          <p role="status" id="shop-status"></p>
+          <ul id="shop-matches"></ul>
+        </div>
+        <h2 class="shop-browse-title">Browse by category</h2>
         <div class="shop-grid">
           <a class="shop-card shop-card--iphone" href="../index.html#inventory">
             <img src="../hero/iphone-16-purple.webp" alt="" loading="eager" decoding="async" width="600" height="600" />
@@ -210,6 +243,7 @@
     </div>
   </footer>
 
+  <script src="./shop-search.js" defer></script>
   <script src="../pwa-register.js"></script>
 </body>
 </html>
