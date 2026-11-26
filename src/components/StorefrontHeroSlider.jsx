@@ -19,6 +19,7 @@ export default function StorefrontHeroSlider() {
   const [isPaused, setIsPaused] = useState(false);
   const [loadedSlides, setLoadedSlides] = useState(() => new Set());
   const pointerStateRef = useRef({ startX: 0, startY: 0, tracking: false });
+  const swipedRef = useRef(false);
   const carouselId = useId();
 
   function goToSlide(nextIndex) {
@@ -55,6 +56,7 @@ export default function StorefrontHeroSlider() {
 
   function handlePointerDown(event) {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
+    swipedRef.current = false;
     pointerStateRef.current = {
       startX: event.clientX,
       startY: event.clientY,
@@ -74,6 +76,7 @@ export default function StorefrontHeroSlider() {
     const isHorizontalSwipe = Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > SWIPE_THRESHOLD_PX;
 
     if (isHorizontalSwipe) {
+      swipedRef.current = true;
       if (deltaX < 0) goToNext();
       if (deltaX > 0) goToPrevious();
     }
@@ -156,7 +159,7 @@ export default function StorefrontHeroSlider() {
                           <span className="uas-hero__brandText">Uncle Apple Store</span>
                         </div>
 
-                        <p className="uas-hero__eyebrow">{slide.eyebrow}</p>
+                        {slide.eyebrow && <p className="uas-hero__eyebrow">{slide.eyebrow}</p>}
                         <h2 className="uas-hero__title">{slide.title}</h2>
                         <p className="uas-hero__subtitle">{slide.subtitle}</p>
 
@@ -166,6 +169,18 @@ export default function StorefrontHeroSlider() {
                           </a>
                         </div>
                       </div>
+
+                      {slide.linkImage && isActive && (
+                        <a
+                          className="uas-hero__imageLink"
+                          href={slide.href}
+                          aria-hidden="true"
+                          tabIndex={-1}
+                          onClick={(event) => {
+                            if (swipedRef.current) event.preventDefault();
+                          }}
+                        />
+                      )}
 
                       <div className="uas-hero__mediaWrap" aria-hidden="true">
                         <div className="uas-hero__mediaGlow" />

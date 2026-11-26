@@ -2,12 +2,12 @@ const base = import.meta.env.BASE_URL;
 
 export const storefrontHeroSlides = [
   {
-    id: 'apple-watch-ultra',
-    eyebrow: 'Built for adventure',
-    title: 'Apple Watch Ultra',
-    subtitle: 'Strong, capable and ready for every day.',
-    ctaLabel: 'Shop Apple Watch',
-    href: './apple-watch.html',
+    id: 'apple-collection',
+    linkImage: true,
+    title: 'Find your next Apple device',
+    subtitle: 'Sourced in Germany. Sold in The Gambia.',
+    ctaLabel: 'Shop all products',
+    href: './models/',
     image: {
       src: `${base}hero/apple-gift-collection.jpg`,
       alt: 'Apple devices wrapped with a purple ribbon, including iPhones, iPad, MacBook, Apple Watch, AirPods and HomePod mini',
