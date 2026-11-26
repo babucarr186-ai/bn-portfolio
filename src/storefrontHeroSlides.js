@@ -9,12 +9,12 @@ export const storefrontHeroSlides = [
     ctaLabel: 'Shop Apple Watch',
     href: './apple-watch.html',
     image: {
-      src: `${base}hero/apple-watch-ultra.webp`,
-      alt: 'Apple Watch Ultra with dark trail loop',
-      width: 1179,
-      height: 1172,
+      src: `${base}hero/apple-gift-collection.jpg`,
+      alt: 'Apple devices wrapped with a purple ribbon, including iPhones, iPad, MacBook, Apple Watch, AirPods and HomePod mini',
+      width: 1536,
+      height: 864,
     },
-    theme: 'warm',
+    theme: 'photo',
     fit: 'contain',
   },
   {
