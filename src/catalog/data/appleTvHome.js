@@ -3,13 +3,13 @@ export const appleTvHome = [
     seoSlug: 'apple-tv-4k-1',
     title: 'Apple TV 4K',
     subtitle:
-      'Gen 3 (2022) • 64GB • Black • Used (Good condition) • Compatible accessories • GMD 10,200',
+      'Gen 3 (2022) • 64GB • Black • Used (Good condition) • Compatible accessories • GMD 10,000',
     kind: 'laptop',
-    price: 10200,
+    price: 10000,
     description:
       'Apple TV 4K (3rd generation, 2022) with 64GB storage in Black. A strong Apple home device for streaming, movies, sports, and smooth TV control with the Apple ecosystem.',
     whatsAppMessage:
-      'Hi Uncle Apple! Please confirm availability for: Apple TV 4K (Gen 3, 2022) - 64GB, black color, used (good condition). Compatible accessories included/available. Price GMD 10,200. In The Gambia.',
+      'Hi Uncle Apple! Please confirm availability for: Apple TV 4K (Gen 3, 2022) - 64GB, black color, used (good condition). Compatible accessories included/available. Price GMD 10,000. In The Gambia.',
     mediaFit: 'contain',
     mediaPad: 16,
     images: [
