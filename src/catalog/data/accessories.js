@@ -101,13 +101,13 @@ export const accessories = [
     seoSlug: 'apple-pencil-2nd-generation-7',
     title: 'Apple Pencil (2nd generation)',
     subtitle:
-      'Precision for iPad • Compatible: iPad Pro 12.9 (2018–2022), iPad Pro 11 (2018–2022), iPad Air (2020–2022), iPad mini (2021) • Used (Good condition) • GMD 4,250',
+      'Precision for iPad • Compatible: iPad Pro 12.9 (2018–2022), iPad Pro 11 (2018–2022), iPad Air (2020–2022), iPad mini (2021) • Used (Good condition) • GMD 4,500',
     kind: 'square',
-    price: 4250,
+    price: 4500,
     description:
       'Apple Pencil (2nd generation) for smooth writing, sketching, and note-taking on compatible iPads. A useful Apple accessory for school, design work, and everyday productivity.',
     whatsAppMessage:
-      'Hi Uncle Apple! Please confirm availability for: Apple Pencil (2nd generation) - used (good condition). Compatible with iPad Pro 12.9 (2018–2022), iPad Pro 11 (2018–2022), iPad Air (2020–2022), iPad mini (2021). Price GMD 4,250. In The Gambia.',
+      'Hi Uncle Apple! Please confirm availability for: Apple Pencil (2nd generation) - used (good condition). Compatible with iPad Pro 12.9 (2018–2022), iPad Pro 11 (2018–2022), iPad Air (2020–2022), iPad mini (2021). Price GMD 4,500. In The Gambia.',
     images: [
       'products/accessories/apple-pencil-2-1.jpg?v=20260301-1',
       'products/accessories/apple-pencil-2-2.jpg?v=20260301-1',
@@ -118,25 +118,25 @@ export const accessories = [
     seoSlug: 'apple-magsafe-2-power-adapter-8',
     title: 'Apple MagSafe 2 Power Adapter',
     subtitle:
-      '145W • Compatible: MacBook Air 11-inch (2015), MacBook Air 13-inch (2012–2017) • Used (Good condition) • GMD 3,320',
+      '145W • Compatible: MacBook Air 11-inch (2015), MacBook Air 13-inch (2012–2017) • Used (Good condition) • GMD 3,500',
     kind: 'square',
-    price: 3320,
+    price: 3500,
     description:
       'Apple MagSafe 2 Power Adapter 145W for supported MacBook Air models. A reliable Apple charger replacement for buyers who need a safe power solution for everyday use.',
     whatsAppMessage:
-      'Hi Uncle Apple! Please confirm availability for: Apple MagSafe 2 Power Adapter (145W) - used (good condition). Compatible with MacBook Air 11-inch (2015) and MacBook Air 13-inch (2012–2017). Price GMD 3,320. In The Gambia.',
+      'Hi Uncle Apple! Please confirm availability for: Apple MagSafe 2 Power Adapter (145W) - used (good condition). Compatible with MacBook Air 11-inch (2015) and MacBook Air 13-inch (2012–2017). Price GMD 3,500. In The Gambia.',
     images: ['products/accessories/magsafe-2-charger-1.jpg?v=20260301-1'],
   },
   {
     seoSlug: 'apple-magic-mouse-2-9',
     title: 'Apple Magic Mouse 2',
-    subtitle: 'Multi‑Touch surface • Used (Good condition) • GMD 2,550',
+    subtitle: 'Multi‑Touch surface • Used (Good condition) • GMD 2,500',
     kind: 'square',
-    price: 2550,
+    price: 2500,
     description:
       'Apple Magic Mouse 2 with a clean Multi-Touch surface for scrolling and gestures on Mac. A simple Apple desktop accessory for work, browsing, and everyday setup upgrades.',
     whatsAppMessage:
-      'Hi Uncle Apple! Please confirm availability for: Apple Magic Mouse 2 - used (good condition). Price GMD 2,550. In The Gambia.',
+      'Hi Uncle Apple! Please confirm availability for: Apple Magic Mouse 2 - used (good condition). Price GMD 2,500. In The Gambia.',
     mediaFit: 'contain',
     mediaPad: 16,
     images: [
