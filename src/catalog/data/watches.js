@@ -40,13 +40,13 @@ export const watches = [
     seoSlug: 'apple-watch-se-2022-3',
     title: 'Apple Watch SE (2022)',
     subtitle:
-      '40mm • Great everyday Apple Watch • Fully tested • 12‑month warranty • GMD 10,620',
+      '40mm • Great everyday Apple Watch • Fully tested • 12‑month warranty • GMD 10,500',
     kind: 'square',
-    price: 10620,
+    price: 10500,
     description:
       'Apple Watch SE (2022) 40mm is a smart budget-friendly Apple Watch for calls, fitness, notifications, and daily use without overpaying. A practical Apple Watch choice for buyers who want the core Apple experience at a lower price.',
     whatsAppMessage:
-      'Hi Uncle Apple! Please confirm availability for: Apple Watch SE (2022) 40mm - fully tested, 12-month warranty. Price GMD 10,620. In The Gambia.',
+      'Hi Uncle Apple! Please confirm availability for: Apple Watch SE (2022) 40mm - fully tested, 12-month warranty. Price GMD 10,500. In The Gambia.',
     mediaFit: 'contain',
     mediaPad: 14,
     images: ['products/watches/watch-se-40mm-2022-1.jpg?v=20260301-1'],
