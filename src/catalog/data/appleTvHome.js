@@ -22,7 +22,7 @@ export const appleTvHome = [
     seoSlug: 'homepod-2',
     title: 'HomePod',
     subtitle:
-      '2018 • White • Wi‑Fi • Siri • AirPlay • Excellent condition • 1‑year guarantee • GMD 9,500',
+      '2018 • White • Wi‑Fi • Siri • AirPlay • Excellent condition • 1‑year guarantee • GMD 15,000',
     kind: 'square',
     price: 15000,
     description:
