@@ -24,11 +24,11 @@ export const appleTvHome = [
     subtitle:
       '2018 • White • Wi‑Fi • Siri • AirPlay • Excellent condition • 1‑year guarantee • GMD 9,500',
     kind: 'square',
-    price: 9500,
+    price: 15000,
     description:
       'Apple HomePod (2018) in White with rich room-filling sound, Siri voice control, and AirPlay support. A premium Apple speaker choice for music, smart-home control, and everyday listening.',
     whatsAppMessage:
-      'Hi Uncle Apple! Please confirm availability for: HomePod (2018) - white color, Wi‑Fi, Siri, AirPlay, excellent condition, with 1-year guarantee. Price GMD 9,500. In The Gambia.',
+      'Hi Uncle Apple! Please confirm availability for: HomePod (2018) - white color, Wi‑Fi, Siri, AirPlay, excellent condition, with 1-year guarantee. Price GMD 15,000. In The Gambia.',
     images: [
       'products/apple-tv-home/homepod-1.jpg?v=20260301-1',
       'products/apple-tv-home/homepod-2.jpg?v=20260301-1',
