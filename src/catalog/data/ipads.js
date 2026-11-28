@@ -91,13 +91,13 @@ export const ipads = [
   {
     seoSlug: 'ipad-mini-2021-64gb-4',
     title: 'iPad mini (2021) - 64GB',
-    subtitle: 'Used • 64GB • 12-month warranty • GMD 22,300',
+    subtitle: 'Used • 64GB • 12-month warranty • GMD 22,500',
     kind: 'square',
-    price: 22300,
+    price: 22500,
     images: ['products/ipads/ipad-mini-6-1.jpg?v=20260301-1', 'products/ipads/ipad-mini-6-2.jpg?v=20260301-1'],
     description:
-      'Compact size, powerful performance, easy to carry anywhere. Price GMD 22,300.',
+      'Compact size, powerful performance, easy to carry anywhere. Price GMD 22,500.',
     whatsAppMessage:
-      'Hi Uncle Apple! Is this available: iPad mini (2021) - 64GB, used (12-month warranty). Price GMD 22,300. In The Gambia.',
+      'Hi Uncle Apple! Is this available: iPad mini (2021) - 64GB, used (12-month warranty). Price GMD 22,500. In The Gambia.',
   },
 ];
