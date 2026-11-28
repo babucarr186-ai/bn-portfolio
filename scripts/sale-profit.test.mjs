@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {saleProfit,profitMovement} from '../public/admin/sale-profit.js';
+import {summarize,chart} from '../public/admin/performance.js';
+const state=sales=>({sales,products:[],expenses:[],losses:[]});
+test('Quantity-adjusted COGS; margin is profit divided by revenue, not markup; collection does not change profit',()=>{
+ const sale={quantity:2,unitCostGmd:30000,totalGmd:80000,paidGmd:20000};const a=saleProfit(sale);assert.equal(a.cost,60000);assert.equal(a.profit,20000);assert.equal(a.margin,25);assert.equal(saleProfit({...sale,paidGmd:80000}).profit,20000);
+});
+test('Missing/invalid costs stay unknown; an explicit zero cost is valid',()=>{for(const unitCostGmd of [undefined,null,'', '100',NaN,Infinity,-1])assert.equal(saleProfit({quantity:1,totalGmd:200,unitCostGmd}).profit,null);assert.equal(saleProfit({quantity:1,totalGmd:200,unitCostGmd:0}).profit,200);assert.equal(saleProfit({quantity:0,totalGmd:200,unitCostGmd:1}).cost,null);});
+test('Losses and zero-revenue sales do not invent margin',()=>{assert.equal(saleProfit({quantity:1,totalGmd:80,unitCostGmd:100}).profit,-20);assert.equal(saleProfit({quantity:1,totalGmd:0,unitCostGmd:100}).margin,null);});
+test('Each sale retains its own item cost; model/current inventory never substitute',()=>{
+ const s=state([{date:'2026-11-01',productId:'one',productName:'same model',quantity:1,totalGmd:40000,unitCostGmd:30000},{date:'2026-11-02',productId:'two',productName:'same model',quantity:1,totalGmd:40000,unitCostGmd:34000}]);s.products=[{id:'one',unitCostGmd:999},{id:'two',unitCostGmd:888}];assert.equal(summarize(s,'2026-11-01','2026-11-30').profit,16000);
+ s.sales.push({date:'2026-11-03',productId:'one',quantity:1,totalGmd:40000});const result=summarize(s,'2026-11-01','2026-11-30');assert.equal(result.profit,null);assert.equal(result.cogs,null);assert.equal(result.verifiedProfit,16000);assert.equal(result.verifiedCogs,64000);assert.equal(result.verifiedRevenue,80000);assert.equal(result.missing,1);assert.equal(result.margin,null);
+});
+test('Cancelled sales excluded; integer cents; no input mutation',()=>{const s=state([{date:'2026-11-01',quantity:3,totalGmd:1,unitCostGmd:.1},{date:'2026-11-02',quantity:1,totalGmd:100,unitCostGmd:0,cancelledAt:{}}]);const before=JSON.stringify(s);const r=summarize(s,'2026-11-01','2026-11-30');assert.equal(r.profit,.7);assert.equal(r.cogs,.3);assert.equal(r.units,3);assert.equal(JSON.stringify(s),before);});
+test('Trend direction handles missing, zero, negative and equal baselines honestly',()=>{assert.equal(profitMovement(120,100).percent,20);assert.equal(profitMovement(80,100).direction,'negative');assert.equal(profitMovement(0,0).label,'→ Unchanged');assert.equal(profitMovement(10,0).percent,null);assert.equal(profitMovement(-5,-10).direction,'positive');assert.equal(profitMovement(-5,-10).percent,null);assert.equal(profitMovement(null,10).direction,'neutral');});
+test('Chart connects real values with curves, dashed missing intervals and accessible exact values',()=>{const rows=[{key:'2026-09',count:1,revenue:100,profit:20,units:1},{key:'2026-10',count:0,revenue:0,profit:0,units:0},{key:'2026-11',count:1,revenue:120,profit:10,units:2}];const html=chart(rows);assert.match(html,/ C /);assert.match(html,/#ff9eac/);assert.match(html,/stroke-dasharray="7 6"/);assert.match(html,/data-chart-point="2026-11"/);assert.match(html,/Margin 8.3%/);assert.ok(!html.includes('data-chart-point="2026-10"'));assert.match(html,/tabindex="0"/);});
