@@ -79,25 +79,25 @@ export const ipads = [
   {
     seoSlug: 'ipad-air-2020-64gb-space-gray-3',
     title: 'iPad Air (2020) - 64GB - Space Gray',
-    subtitle: 'Used • 64GB • Space Gray • 12-month warranty • GMD 17,000',
+    subtitle: 'Used • 64GB • Space Gray • 12-month warranty • GMD 30,000',
     kind: 'square',
-    price: 17000,
+    price: 30000,
     images: ['products/ipads/ipad-air-4-1.jpg?v=20260301-1', 'products/ipads/ipad-air-4-2.jpg?v=20260301-1'],
     description:
-      'Lightweight iPad with strong battery life and fast performance. Price GMD 17,000.',
+      'Lightweight iPad with strong battery life and fast performance. Price GMD 30,000.',
     whatsAppMessage:
-      'Hi Uncle Apple! Is this available: iPad Air (2020) - 64GB, Space Gray, used (12-month warranty). Price GMD 17,000. In The Gambia.',
+      'Hi Uncle Apple! Is this available: iPad Air (2020) - 64GB, Space Gray, used (12-month warranty). Price GMD 30,000. In The Gambia.',
   },
   {
     seoSlug: 'ipad-mini-2021-64gb-4',
     title: 'iPad mini (2021) - 64GB',
-    subtitle: 'Used • 64GB • 12-month warranty • GMD 22,500',
+    subtitle: 'Used • 64GB • 12-month warranty • GMD 30,000',
     kind: 'square',
-    price: 22500,
+    price: 30000,
     images: ['products/ipads/ipad-mini-6-1.jpg?v=20260301-1', 'products/ipads/ipad-mini-6-2.jpg?v=20260301-1'],
     description:
-      'Compact size, powerful performance, easy to carry anywhere. Price GMD 22,500.',
+      'Compact size, powerful performance, easy to carry anywhere. Price GMD 30,000.',
     whatsAppMessage:
-      'Hi Uncle Apple! Is this available: iPad mini (2021) - 64GB, used (12-month warranty). Price GMD 22,500. In The Gambia.',
+      'Hi Uncle Apple! Is this available: iPad mini (2021) - 64GB, used (12-month warranty). Price GMD 30,000. In The Gambia.',
   },
 ];
