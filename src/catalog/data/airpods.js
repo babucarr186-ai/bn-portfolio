@@ -2,7 +2,7 @@ export const airpods = [
   {
     seoSlug: 'beats-solo-pro-wireless-red',
     title: 'Beats Solo Pro Wireless – Red',
-    subtitle: 'Red • Grade A • Battery charge 100% • Complete set • Sourced from Germany • Price on request',
+    subtitle: 'Red • Grade A • Battery charge 100% • Complete set • Sourced from Germany • GMD 12,000',
     kind: 'square',
     brand: 'Beats by Dr. Dre',
     color: 'Red',
@@ -35,8 +35,9 @@ export const airpods = [
     ],
     trustChecks: ['Sourced from Germany', 'Fully tested', 'Authenticity guaranteed by Uncle Apple Store'],
     heroEyebrow: 'Wireless headphones',
+    price: 12000,
     whatsAppMessage:
-      'Hi Uncle Apple! Please confirm the price and availability of the red Beats Solo Pro Wireless headphones, Grade A, complete set.',
+      'Hi Uncle Apple! Please confirm availability for: Beats Solo Pro Wireless – Red, Grade A, complete set. Price GMD 12,000. In The Gambia.',
     mediaFit: 'contain',
     mediaPad: 14,
     images: [
@@ -154,13 +155,13 @@ export const airpods = [
     seoSlug: 'airpods-max-2024-4',
     title: 'AirPods Max (2024)',
     subtitle:
-      'Beige • Over‑ear • Active Noise Cancellation • Transparency • Spatial Audio • Excellent condition • GMD 36,550',
+      'Beige • Over‑ear • Active Noise Cancellation • Transparency • Spatial Audio • Excellent condition • GMD 36,500',
     kind: 'square',
-    price: 36550,
+    price: 36500,
     description:
       'Apple AirPods Max (2024) in Beige with premium over-ear comfort, active noise cancellation, transparency mode, and spatial audio. A polished Apple audio option for buyers who want stronger sound and a premium finish.',
     whatsAppMessage:
-      'Hi Uncle Apple! Please confirm availability for: AirPods Max (2024) - beige color, excellent condition. Price GMD 36,550. In The Gambia.',
+      'Hi Uncle Apple! Please confirm availability for: AirPods Max (2024) - beige color, excellent condition. Price GMD 36,500. In The Gambia.',
     mediaFit: 'contain',
     mediaPad: 18,
     images: [
@@ -191,13 +192,13 @@ export const airpods = [
     seoSlug: 'airpods-pro-2nd-generation-6',
     title: 'AirPods Pro (2nd generation)',
     subtitle:
-      'In‑ear • Active Noise Cancellation • Transparency • Spatial Audio • Used (Good condition) • GMD 6,375',
+      'In‑ear • Active Noise Cancellation • Transparency • Spatial Audio • Used (Good condition) • GMD 7,000',
     kind: 'square',
-    price: 6375,
+    price: 7000,
     description:
       'Apple AirPods Pro (2nd generation) with a compact in-ear fit, active noise cancellation, transparency mode, and spatial audio. A practical Apple earbuds option for calls, commuting, and daily listening.',
     whatsAppMessage:
-      'Hi Uncle Apple! Please confirm availability for: AirPods Pro (2nd generation) - used (good condition). Price GMD 6,375. In The Gambia.',
+      'Hi Uncle Apple! Please confirm availability for: AirPods Pro (2nd generation) - used (good condition). Price GMD 7,000. In The Gambia.',
     mediaFit: 'contain',
     mediaPad: 14,
     images: [
