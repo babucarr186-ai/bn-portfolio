@@ -192,13 +192,16 @@ export const airpods = [
     seoSlug: 'airpods-pro-2nd-generation-6',
     title: 'AirPods Pro (2nd generation)',
     subtitle:
-      'In‑ear • Active Noise Cancellation • Transparency • Spatial Audio • Used (Good condition) • GMD 7,000',
+      'Grade A • Excellent condition • Active Noise Cancellation • Transparency • Spatial Audio • GMD 11,500',
     kind: 'square',
-    price: 7000,
+    condition: 'Grade A',
+    price: 11500,
     description:
-      'Apple AirPods Pro (2nd generation) with a compact in-ear fit, active noise cancellation, transparency mode, and spatial audio. A practical Apple earbuds option for calls, commuting, and daily listening.',
+      'Apple AirPods Pro (2nd generation) in Grade A condition with a very clean finish. Features Active Noise Cancellation, Transparency mode, and Spatial Audio for calls, travel, and everyday listening.',
+    shortDescription:
+      'Grade A AirPods Pro (2nd generation) in excellent condition with ANC, Transparency mode, and Spatial Audio.',
     whatsAppMessage:
-      'Hi Uncle Apple! Please confirm availability for: AirPods Pro (2nd generation) - used (good condition). Price GMD 7,000. In The Gambia.',
+      'Hi Uncle Apple! Please confirm availability for: AirPods Pro (2nd generation) - Grade A, excellent condition. Price GMD 11,500. In The Gambia.',
     mediaFit: 'contain',
     mediaPad: 14,
     images: [
