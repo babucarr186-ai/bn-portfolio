@@ -1,0 +1,12 @@
+import {saleProfit,formatGmd,escapeText} from './sale-profit.js';
+// Presentation only: uses the same captured-cost calculator as the full sales ledger.
+export function renderLedgerPreview(state,range,limit=5){
+  if(state.member?.role!=='owner')return '';
+  const columns=['Date','Product','Qty','Buying Cost','Sale Price','Gross Profit','Profit Margin','Collected','Outstanding','Customer / Receipt'];
+  const sales=state.sales.filter(s=>!s.cancelledAt&&s.date>=range.from&&s.date<=range.to).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,limit);
+  return '<section class="panel performance-ledger" aria-labelledby="overview-ledger-title"><div class="performance-panel-head"><div><h2 id="overview-ledger-title">Sales Ledger</h2><p>Recent sales transactions · selected period</p></div><button type="button" class="subtle" data-open-sales>View All Sales <span aria-hidden="true">›</span></button></div><div class="table-wrap"><table class="preview-ledger"><thead><tr>'+columns.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+ (sales.length?sales.map(s=>{
+    const a=saleProfit(s),outstanding=Number.isFinite(s.paidGmd)&&a.revenue!==null?Math.max(0,a.revenue-s.paidGmd):null;
+    const row='<tr data-overview-sale="'+escapeText(s.id)+'"><td>'+escapeText(s.date)+'</td><td><button type="button" class="sale-preview-link" data-overview-detail="'+escapeText(s.id)+'">'+escapeText(s.productName||'Unnamed product')+'</button></td><td>'+escapeText(s.quantity)+'</td><td>'+(a.cost===null?'Unavailable':formatGmd(a.cost))+'</td><td>'+(a.revenue===null?'Unavailable':formatGmd(a.revenue))+'</td><td class="profit-value '+(a.profit<0?'negative':a.profit>0?'positive':'')+'">'+(a.profit===null?'Unavailable':formatGmd(a.profit))+'</td><td class="'+(a.profit<0?'negative':a.profit>0?'positive':'')+'">'+(a.margin===null?'Unavailable':a.margin.toFixed(1)+'%')+'</td><td>'+(Number.isFinite(s.paidGmd)?formatGmd(s.paidGmd):'Unavailable')+'</td><td>'+(outstanding===null?'Unavailable':formatGmd(outstanding))+'</td><td><span>'+escapeText(s.customer||'Walk-in')+'</span><button type="button" class="sale-preview-receipt" data-overview-receipt="'+escapeText(s.id)+'">Receipt · '+escapeText(s.id)+'</button></td></tr>';
+    let column=0;return row.replace(/<td(\s[^>]*)?>/g,(_match,attributes='')=>'<td'+attributes+' data-label="'+columns[column++]+'">');
+  }).join(''):'<tr><td colspan="10" class="empty">No sales recorded in this period. Use the period selector to view another range.</td></tr>')+'</tbody></table></div></section>';
+}

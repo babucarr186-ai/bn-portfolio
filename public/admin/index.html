@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0c0b10">
   <title>Shop dashboard · Uncle Apple Store</title>
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
   <div class="shell">
@@ -72,10 +72,10 @@
         <section class="view" id="view-overview">
           <div class="page-heading">
             <div><p id="role-label" class="eyebrow">Shop operations</p><h1 tabindex="-1">Business overview</h1></div>
-            <button id="overview-add-device" class="primary" type="button"><span aria-hidden="true">＋</span> Add product</button>
           </div>
+          <section id="store-insights" class="owner-only" aria-label="Store performance charts" hidden></section>
           <section class="finder" aria-labelledby="finder-title">
-            <h2 id="finder-title">Find a product</h2>
+            <div class="panel-head"><h2 id="finder-title">Find a product</h2><button id="overview-add-device" class="primary" type="button"><span aria-hidden="true">＋</span> Add product</button></div>
             <p>Enter the serial number or IMEI to find a specific device.</p>
             <form id="quick-search" class="search-form">
               <label class="sr-only" for="quick-query">Serial number, IMEI, product name or SKU</label>
@@ -83,7 +83,6 @@
               <button class="primary" type="submit">Search</button>
             </form>
           </section>
-          <section id="store-insights" class="owner-only" aria-label="Store performance charts" hidden></section>
           <div class="shortcuts" aria-label="Shop shortcuts">
             <button class="shortcut" id="open-stock" type="button"><span>In stock</span><strong id="stock-count">—</strong><small>View products ›</small></button>
             <button class="shortcut" data-view="drafts" type="button"><span>Drafts</span><strong id="draft-count">—</strong><small>Finish an entry ›</small></button>
@@ -235,6 +234,6 @@
     </main>
     <footer>Uncle Apple Store · Internal records only · <a href="https://uncleapplestore.com/">Return to shop</a></footer>
   </div>
-  <script type="module" src="./app.js?v=9"></script>
+  <script type="module" src="./app.js?v=10"></script>
 </body>
 </html>
