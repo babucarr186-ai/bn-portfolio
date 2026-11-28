@@ -120,6 +120,7 @@ function drawTracker() {
 }
 
 function drawOverview() {
+  $('#view-overview').classList.toggle('owner-performance',state.member?.role==='owner');
   const revenue = state.sales.reduce((acc, item) => acc + Number(item.totalGmd || 0), 0);
   const collected = state.sales.reduce((acc, item) => acc + Number(item.paidGmd || 0), 0);
   const costComplete = state.sales.every(s => typeof s.unitCostGmd === 'number' && Number.isFinite(s.unitCostGmd) && s.unitCostGmd >= 0);
@@ -383,7 +384,7 @@ function view(name, focus = true) {
   more.open = false;
   more.classList.toggle('active', Boolean(more.querySelector('[aria-current="page"]')));
   if (focus) {
-    target.querySelector('h1')?.focus({ preventScroll: true });
+    (name==='overview'&&state.member?.role==='owner'?target.querySelector('#store-insights h1'):target.querySelector('h1'))?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
 }
@@ -803,6 +804,7 @@ function attachActions() {
       serialNumber: p.serialNumber || '', imei: p.imei || '',
       costGmd: p.unitCostGmd, priceGmd: p.unitPriceGmd, receivedOn: p.receivedOn, notes: p.notes || ''
     }))));
+  document.addEventListener('owner-sale-open',event=>{if(state.member?.role!=='owner')return;const {id,receipt,viewAll}=event.detail;if(viewAll){$('#ledger-scope').value='selected';drawSales();view('sales');}else if(receipt){try{openReceipt(state.sales.find(s=>s.id===id));}catch(error){notice(error.message,true);}}else openSaleDetail(id);});
   $('#ledger-scope').addEventListener('change',drawSales);
   document.addEventListener('owner-reporting-period',event=>{ledgerPeriod=event.detail;drawSales();});
   $('#sales-rows').addEventListener('click',event=>{if(event.target.closest('[data-receipt],[data-cancel-sale]'))return;const row=event.target.closest('[data-sale-row]');if(row)openSaleDetail(row.dataset.saleRow);});
