@@ -458,7 +458,7 @@ function renderTagRow(items) {
 function buildProductPageViewModel(config, product, schema) {
   const pageTitle = normalizeSpace(product?.pageTitle || schema.name);
   const color = normalizeSpace(product?.color);
-  const storage = normalizeSpace(product?.storage);
+  const storage = normalizeSpace(product?.storage || String(product?.title || '').match(/\b\d+\s*(?:GB|TB)\b/i)?.[0]);
   const batteryHealth = normalizeSpace(product?.batteryHealth);
   const condition = normalizeSpace(product?.condition || 'Ready to use');
   const partsStatus = buildPartsStatus(product);
@@ -472,13 +472,13 @@ function buildProductPageViewModel(config, product, schema) {
     partsStatus,
   });
   const metaDescription = normalizeSpace(product?.seoMetaDescription || schema.description || fallbackMetaDescription);
-  const shortDescription = normalizeSpace(product?.shortDescription || buildGeneratedShortDescription(product, config, {
+  const shortDescription = normalizeSpace(product?.shortDescription || product?.description || buildGeneratedShortDescription(product, config, {
     storage,
     batteryHealth,
     condition,
     partsStatus,
   }));
-  const fullDescription = normalizeSpace(product?.longDescription || buildGeneratedLongDescription(product, config, {
+  const fullDescription = normalizeSpace(product?.longDescription || product?.description || buildGeneratedLongDescription(product, config, {
     color,
     storage,
     batteryHealth,
@@ -551,7 +551,7 @@ function buildProductPageViewModel(config, product, schema) {
     importedFromLine || 'Imported from Germany',
     'Device Fully Tested',
     'Honest Battery Reporting',
-    faceIdStatus === 'Touch ID model' ? 'Biometric status checked' : 'Face ID Tested',
+    config.key === 'iphones' ? (faceIdStatus === 'Touch ID model' ? 'Biometric status checked' : 'Face ID Tested') : '',
     'Uncle Apple Store Verified',
   ]);
 
@@ -569,8 +569,8 @@ function buildProductPageViewModel(config, product, schema) {
     { label: 'Battery Health', value: batteryHealth || 'Not specified' },
     { label: 'Condition', value: condition },
     { label: 'Parts Status', value: partsStatus },
-    { label: 'Network', value: network },
-    { label: 'Face ID Status', value: faceIdStatus },
+    ...(config.key === 'iphones' || product?.networkStatus ? [{ label: 'Network', value: network }] : []),
+    ...(config.key === 'iphones' ? [{ label: 'Face ID Status', value: faceIdStatus }] : []),
   ];
 
   return {
