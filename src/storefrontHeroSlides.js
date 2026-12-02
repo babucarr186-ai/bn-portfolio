@@ -19,11 +19,11 @@ export const storefrontHeroSlides = [
   },
   {
     id: 'uncle-apple-store',
-    eyebrow: 'The Gambia',
+    eyebrow: 'Now open at Aziz Mall',
     title: 'Uncle Apple Store',
-    subtitle: 'Original Apple devices, sourced with care.',
-    ctaLabel: 'View Products',
-    href: '#inventory',
+    subtitle: 'Visit us from 10:00 to 17:00, Gambian time. Walk-ins and in-store collection welcome.',
+    ctaLabel: 'Visit our store',
+    href: './contact/',
     image: {
       src: `${base}hero/uncle-apple-store.webp`,
       alt: 'Uncle Apple Store showroom in The Gambia',
