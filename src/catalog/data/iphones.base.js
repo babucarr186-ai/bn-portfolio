@@ -375,8 +375,11 @@ export const iphones = [
     condition: 'Used - Clean',
     batteryHealth: '80–85%',
     price: 14500,
+    sold: true,
+    stockRemaining: 0,
+    availability: 'Sold',
     whatsAppMessage:
-      'Hi Uncle Apple! Please confirm availability for: iPhone 11 - White, 128GB, battery 80–85%, clean condition. Price GMD 14,500. In The Gambia.',
+      'Hi Uncle Apple! I am interested in the sold white iPhone 11, 128GB, clean condition. Please let me know if a similar device becomes available.',
     description:
       `Color White. Storage 128GB. Battery health 80–85%. Condition clean. ${ESIM_UNLOCKED_DETAILS} Price GMD 14,500.`,
     productTitle: 'iPhone 11 (128GB) - White - Used (Clean) - Battery 80–85%',
