@@ -1,5 +1,74 @@
 export const ipads = [
   {
+    "seoSlug": "ipad-air-5-64gb-blue-pencil-2",
+    "title": "iPad Air 5 (M1) – 64GB – Blue",
+    "subtitle": "Used • 64GB • Blue • Apple Pencil 2 included • GMD 39,500",
+    "kind": "square",
+    "color": "Blue",
+    "storage": "64GB",
+    "condition": "Used",
+    "price": 39500,
+    "sold": false,
+    "stockRemaining": 1,
+    "availability": "Available",
+    "listingDate": "2026-12-03",
+    "description": "iPad Air 5th generation with Apple M1 chip and 64GB storage in Blue. Includes original Apple Pencil (2nd generation), box, charging cable and power adapter.",
+    "shortDescription": "Apple M1 iPad Air with 64GB storage and original Apple Pencil 2 included.",
+    "longDescription": "A versatile iPad for school, handwritten notes, reading PDFs and everyday work. Includes original Apple Pencil (2nd generation), original box, charging cable and power adapter.",
+    "productHighlights": [
+      "Apple M1 chip",
+      "64GB storage",
+      "Blue finish",
+      "Original Apple Pencil (2nd generation) included",
+      "Box, charging cable and power adapter included"
+    ],
+    "keyFeatures": [
+      "10.9-inch Liquid Retina display",
+      "Apple M1 chip",
+      "USB-C charging",
+      "Touch ID"
+    ],
+    "details": [
+      {
+        "label": "Storage",
+        "value": "64GB"
+      },
+      {
+        "label": "Colour",
+        "value": "Blue"
+      },
+      {
+        "label": "Included",
+        "value": "Original Apple Pencil 2, box, charging cable and power adapter"
+      }
+    ],
+    "specRows": [
+      {
+        "label": "Display",
+        "value": "10.9-inch Liquid Retina"
+      },
+      {
+        "label": "Chip",
+        "value": "Apple M1"
+      },
+      {
+        "label": "Storage",
+        "value": "64GB"
+      },
+      {
+        "label": "Charging port",
+        "value": "USB-C"
+      }
+    ],
+    "whatsAppMessage": "Hi Uncle Apple! Is the Blue iPad Air 5 (M1), 64GB with original Apple Pencil 2, box and charger available for GMD 39,500?",
+    "mediaFit": "contain",
+    "mediaPad": 14,
+    "images": [
+      "products/ipads/ipad-air-5-64gb-blue/front.jpg",
+      "products/ipads/ipad-air-5-64gb-blue/back.jpg"
+    ]
+  },
+  {
     seoSlug: 'ipad-air-2-64gb-wifi',
     title: 'iPad Air 2 – 64GB Wi-Fi',
     subtitle: '64GB • Wi-Fi only • Space Gray • Excellent used condition • Battery: Normal • Original box and charger • GMD 6,000',
