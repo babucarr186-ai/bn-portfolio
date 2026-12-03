@@ -7,7 +7,7 @@ import { firebaseConfig } from './firebase-config.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js';
 import {
-  getFirestore, collection, doc, getDocFromServer, getDocs, runTransaction,
+  getFirestore, collection, doc, getDocFromServer, getDocsFromServer, runTransaction,
   addDoc, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js';
 
@@ -313,8 +313,8 @@ function draw() {
   });
 }
 
-function syncStaffProduct(transaction, productId, product) {
-  transaction.set(doc(state.db, 'staffInventory', productId), {
+function staffProductFields(productId, product) {
+  return {
     sku: productId,
     name: product.name,
     category: product.category,
@@ -325,9 +325,60 @@ function syncStaffProduct(transaction, productId, product) {
     colour: product.colour || '',
     batteryHealth: product.batteryHealth ?? null,
     serialNumber: product.serialNumber || '',
-    imei: product.imei || '',
+    imei: product.imei || ''
+  };
+}
+
+function syncStaffProduct(transaction, productId, product) {
+  transaction.set(doc(state.db, 'staffInventory', productId), {
+    ...staffProductFields(productId, product),
     updatedAt: serverTimestamp()
   });
+}
+
+let staffSyncInFlight = null;
+async function reconcileStaffInventory() {
+  if (state.member?.role !== 'owner') return;
+  if (staffSyncInFlight) return staffSyncInFlight;
+  const session = authCheck;
+  const work = async () => {
+    const [products, catalogue] = await Promise.all([
+      getDocsFromServer(collection(state.db, 'products')),
+      getDocsFromServer(collection(state.db, 'staffInventory'))
+    ]);
+    const shared = new Map(catalogue.docs.map(item => [item.id, item.data()]));
+    let changed = 0;
+    for (const product of products.docs) {
+      if (session !== authCheck || state.member?.role !== 'owner') return changed;
+      const wanted = staffProductFields(product.id, product.data());
+      const existing = shared.get(product.id);
+      if (existing && Object.entries(wanted).every(([key, value]) => existing[key] === value)
+          && Object.keys(existing).every(key => key in wanted || ['updatedAt', 'lastSaleId', 'createdAt'].includes(key))) continue;
+      const didWrite = await runTransaction(state.db, async transaction => {
+        const fresh = await transaction.get(product.ref);
+        if (!fresh.exists() || session !== authCheck || state.member?.role !== 'owner') return false;
+        syncStaffProduct(transaction, fresh.id, fresh.data());
+        return true;
+      });
+      if (didWrite) changed++;
+    }
+    const sourceIds = new Set(products.docs.map(item => item.id));
+    if (catalogue.docs.some(item => !sourceIds.has(item.id))) {
+      notice('Staff inventory contains unmatched product records. Review before changing or deleting them.', true);
+    }
+    return changed;
+  };
+  staffSyncInFlight = work();
+  try { return await staffSyncInFlight; }
+  finally { staffSyncInFlight = null; }
+}
+
+async function reconcileAfterLoad() {
+  try { await reconcileStaffInventory(); }
+  catch (error) {
+    console.error('Staff inventory synchronization failed', error);
+    notice('Owner records loaded, but staff inventory synchronization failed. Use Sync staff inventory to retry.', true);
+  }
 }
 
 async function loadData() {
@@ -335,7 +386,7 @@ async function loadData() {
   if (state.member?.role !== 'owner') throw new Error('Owner dashboard only. Staff isolation must be verified before staff operations are enabled.');
   const names = ['products', 'productDrafts', 'sales', 'losses', 'staffSales'];
   if (state.member?.role === 'owner') names.push('trackerRecords', 'expenses');
-  const snapshots = await Promise.all(names.map((name) => getDocs(collection(state.db, name))));
+  const snapshots = await Promise.all(names.map((name) => getDocsFromServer(collection(state.db, name))));
   if (session !== authCheck) return;
   snapshots.forEach((snapshot, index) => {
     const name = names[index] === 'productDrafts' ? 'drafts' : names[index];
@@ -758,22 +809,13 @@ function attachActions() {
     if (state.member?.role !== 'owner') return;
     const button = event.currentTarget;
     button.disabled = true;
-    let count = 0;
     try {
-      const products = await getDocs(collection(state.db, 'products'));
-      for (const product of products.docs) {
-        await runTransaction(state.db, async (transaction) => {
-          const fresh = await transaction.get(product.ref);
-          if (fresh.exists()) syncStaffProduct(transaction, fresh.id, fresh.data());
-        });
-        count++;
-      }
-      notice('Synced ' + count + ' staff inventory records.');
+      const changed = await reconcileStaffInventory();
+      await loadData();
+      notice('Staff inventory checked against owner stock. Updated ' + changed + ' records.');
     } catch (error) {
-      notice('Synced ' + count + ' staff inventory records before an error. Retry to finish. ' + error.message, true);
-    } finally {
-      button.disabled = false;
-    }
+      notice('Staff sync incomplete. Retry to finish. ' + error.message, true);
+    } finally { button.disabled = false; }
   });
   $('#inventory-search').addEventListener('input', drawInventory);
   $('#inventory-filter').addEventListener('change', drawInventory);
@@ -801,7 +843,7 @@ function attachActions() {
       refundedGmd: s.refundedGmd ?? 0, outstandingGmd: s.cancelledAt ? 0 : remaining(s), customer: s.customer || '', dueOn: s.dueOn || ''
     }))));
   $('#refresh').addEventListener('click', async () => {
-    try { await loadData(); notice('Records refreshed.'); } catch (err) { notice(err.message, true); }
+    try { await loadData(); await reconcileAfterLoad(); } catch (err) { notice(err.message, true); }
   });
   $('#logout').addEventListener('click', () => signOut(state.auth));
   $('#reload-dashboard').addEventListener('click', () => window.location.reload());
@@ -1024,6 +1066,7 @@ if (!firebaseConfig || !firebaseConfig.apiKey || !firebaseConfig.projectId || !f
       $('#app').hidden = false;
       $('#refresh').hidden = false;
       $('#logout').hidden = false;
+      await reconcileAfterLoad();
     } catch (error) {
       if (session !== authCheck) return;
       console.error('Dashboard failed to load', error);
