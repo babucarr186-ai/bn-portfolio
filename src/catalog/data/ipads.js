@@ -10,7 +10,7 @@ export const ipads = [
     "networkStatus": "Wi-Fi only",
     "price": 18500,
     "sold": false,
-    "stockRemaining": 1,
+    "stockRemaining": 3,
     "availability": "Available",
     "listingDate": "2026-12-03",
     "description": "Genuine Apple iPad 9th generation with 64GB storage, Wi-Fi and 100% battery health. Excellent used condition with no signs of wear. Original Apple charging cable and power adapter included. Product images are illustrative.",
