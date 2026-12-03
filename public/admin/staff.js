@@ -3,7 +3,7 @@ import { firebaseConfig } from './firebase-config.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js';
 import {
-  getFirestore, collection, doc, getDocFromServer, getDocs, query, where,
+  getFirestore, collection, doc, getDocFromServer, getDocsFromServer, query, where,
   runTransaction, increment, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js';
 
@@ -38,8 +38,10 @@ function showTab(name){
 }
 function drawInventory(){
   const term=$('#search').value.toLowerCase().trim();
-  const items=state.inventory.filter(p=>[p.name,p.sku,p.category,p.serialNumber,p.imei].join(' ').toLowerCase().includes(term));
-  $('#available-count').textContent=available().length.toLocaleString('en-US');
+  const items=available().filter(p=>[p.name,p.sku,p.category,p.serialNumber,p.imei].join(' ').toLowerCase().includes(term));
+  const inStock=available();
+  $('#available-count').textContent=inStock.reduce((total,p)=>total+Number(p.stockQty),0).toLocaleString('en-US');
+  $('#available-lines').textContent=inStock.length.toLocaleString('en-US');
   $('#empty-stock').hidden=items.length>0;
   $('#inventory-list').innerHTML=items.map(p=>
     '<tr><td><strong>'+escapeHtml(p.name)+'</strong><small>'+escapeHtml(p.sku)+' · '+escapeHtml(p.category)+'</small></td>'+
@@ -73,12 +75,14 @@ function drawSales(){
 }
 async function load(){
   if(!state.user)return;
+  const uid=state.user.uid;
   const [products,sales]=await Promise.all([
-    getDocs(collection(state.db,'staffInventory')),
+    getDocsFromServer(collection(state.db,'staffInventory')),
     state.profile.role==='owner'
-      ? getDocs(query(collection(state.db,'staffSales'),where('createdBy','==',state.user.uid)))
-      : getDocs(query(collection(state.db,'staffSales'),where('createdBy','==',state.user.uid)))
+      ? getDocsFromServer(query(collection(state.db,'staffSales'),where('createdBy','==',state.user.uid)))
+      : getDocsFromServer(query(collection(state.db,'staffSales'),where('createdBy','==',state.user.uid)))
   ]);
+  if(state.user?.uid!==uid)return;
   state.inventory=products.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.name.localeCompare(b.name));
   state.sales=sales.docs.map(d=>({id:d.id,...d.data()}));
   drawInventory();drawSales();
