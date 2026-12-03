@@ -263,4 +263,62 @@ const iphone11Green82 = {
 };
 
 // Keep each seoSlug permanent, even when listings are reordered or edited.
-export const iphones = [iphoneSE2022ProductRed, iphone18ProMax, ...currentIphones, iphone11Green, iphoneXRBlackOptions, iphoneDuoNightSky, iphone11Red256GB, iphone11Green82];
+const iphone13PinkDecember = {
+  "seoSlug": "iphone-13-pink-128gb-20261203",
+  "title": "iPhone 13",
+  "productTitle": "iPhone 13 (128GB) – Pink – Grade A – Battery 86%",
+  "subtitle": "Pink • 128GB • Grade A • Battery 86% • Original box and charging cable • GMD 26,000",
+  "kind": "phone",
+  "color": "Pink",
+  "storage": "128GB",
+  "condition": "Used - Grade A",
+  "batteryHealth": "86%",
+  "price": 26000,
+  "sold": false,
+  "availability": "Available",
+  "stockRemaining": 1,
+  "listingDate": "2026-12-03",
+  "networkStatus": "Confirm SIM-lock status with the store",
+  "faceIdStatus": "Confirm Face ID status with the store",
+  "shortDescription": "Clean Grade A iPhone 13 in Pink with 128GB storage and 86% battery health. Original Apple box and charging cable included.",
+  "description": "This used iPhone 13 in Pink has 128GB storage and 86% battery health. Graded A for its clean cosmetic condition. Includes the original Apple box and charging cable. The six photos show the device and included accessories. Available for GMD 26,000 at Uncle Apple Store, Aziz Mall, OIC Road, Serrekunda, The Gambia.",
+  "longDescription": "A clean Grade A iPhone 13 in Pink, with 128GB storage and 86% battery health. Its 6.1-inch Super Retina XDR display, A15 Bionic chip and dual 12MP rear cameras make it a practical everyday phone. Original Apple box and charging cable included. Visit Uncle Apple Store at Aziz Mall from 10:00 to 17:00 Gambian time to inspect the device and confirm its functions before purchase.",
+  "whatsAppMessage": "Hi Uncle Apple! Please confirm availability for the iPhone 13 Pink, 128GB, Grade A used condition, 86% battery health, original box and charging cable included. Price GMD 26,000.",
+  "productHighlights": [
+    "Pink finish",
+    "128GB storage",
+    "86% battery health",
+    "Grade A used condition",
+    "Original Apple box and charging cable included"
+  ],
+  "keyFeatures": [
+    "6.1-inch Super Retina XDR display",
+    "A15 Bionic chip",
+    "Dual 12MP rear cameras",
+    "5G capable",
+    "MagSafe support"
+  ],
+  "conditionReport": [
+    "Used - Grade A",
+    "Clean cosmetic condition",
+    "Battery health: 86%",
+    "Original box and charging cable included"
+  ],
+  "trustChecks": [
+    "Actual device photos",
+    "86% battery health",
+    "Original box and charging cable included",
+    "Inspect in store before purchase"
+  ],
+  "images": [
+    "products/iphones/iphone-13-pink-128gb-20261203/front-box.jpg",
+    "products/iphones/iphone-13-pink-128gb-20261203/screen-box.jpg",
+    "products/iphones/iphone-13-pink-128gb-20261203/charging-port.jpg",
+    "products/iphones/iphone-13-pink-128gb-20261203/box-accessories.jpg",
+    "products/iphones/iphone-13-pink-128gb-20261203/top-edge.jpg",
+    "products/iphones/iphone-13-pink-128gb-20261203/side-buttons.jpg"
+  ],
+  "mediaFit": "contain"
+};
+
+export const iphones = [iphone13PinkDecember, iphoneSE2022ProductRed, iphone18ProMax, ...currentIphones, iphone11Green, iphoneXRBlackOptions, iphoneDuoNightSky, iphone11Red256GB, iphone11Green82];
