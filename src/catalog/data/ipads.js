@@ -1,5 +1,86 @@
 export const ipads = [
   {
+    "seoSlug": "ipad-9th-generation-64gb-wifi",
+    "title": "iPad (9th Generation) – 64GB Wi-Fi",
+    "subtitle": "Used • 64GB • Wi-Fi • Battery 100% • Original charger • GMD 18,500",
+    "kind": "square",
+    "storage": "64GB",
+    "condition": "Used - Excellent",
+    "batteryHealth": "100%",
+    "networkStatus": "Wi-Fi only",
+    "price": 18500,
+    "sold": false,
+    "stockRemaining": 1,
+    "availability": "Available",
+    "listingDate": "2026-12-03",
+    "description": "Genuine Apple iPad 9th generation with 64GB storage, Wi-Fi and 100% battery health. Excellent used condition with no signs of wear. Original Apple charging cable and power adapter included. Product images are illustrative.",
+    "shortDescription": "64GB Wi-Fi iPad with 100% battery health, no signs of wear and original Apple charger.",
+    "longDescription": "A genuine Apple iPad for schoolwork, reading, browsing and everyday use. 64GB storage, Wi-Fi connectivity and 100% battery health. Original Apple charging cable and power adapter included. Images are illustrative; confirm colour with the store.",
+    "productHighlights": [
+      "64GB storage",
+      "Wi-Fi only",
+      "100% battery health",
+      "No signs of wear",
+      "Original Apple charging cable and adapter"
+    ],
+    "keyFeatures": [
+      "10.2-inch Retina display",
+      "A13 Bionic chip",
+      "Touch ID",
+      "Lightning charging"
+    ],
+    "conditionReport": [
+      "Used - Excellent",
+      "No signs of wear",
+      "Battery health: 100%",
+      "Product images are illustrative"
+    ],
+    "details": [
+      {
+        "label": "Storage",
+        "value": "64GB"
+      },
+      {
+        "label": "Connectivity",
+        "value": "Wi-Fi only"
+      },
+      {
+        "label": "Battery",
+        "value": "100%"
+      },
+      {
+        "label": "Included",
+        "value": "Original Apple charging cable and adapter"
+      }
+    ],
+    "specRows": [
+      {
+        "label": "Display",
+        "value": "10.2-inch Retina"
+      },
+      {
+        "label": "Chip",
+        "value": "A13 Bionic"
+      },
+      {
+        "label": "Storage",
+        "value": "64GB"
+      },
+      {
+        "label": "Connectivity",
+        "value": "Wi-Fi only"
+      }
+    ],
+    "whatsAppMessage": "Hi Uncle Apple! Is the iPad 9th generation (64GB Wi-Fi, 100% battery health, original charger) available for GMD 18,500?",
+    "mediaFit": "contain",
+    "mediaPad": 14,
+    "images": [
+      "products/ipads/ipad-9-64gb-wifi/front.jpg",
+      "products/ipads/ipad-9-64gb-wifi/angle.jpg",
+      "products/ipads/ipad-9-64gb-wifi/reference.jpg"
+    ]
+  },
+  {
     "seoSlug": "ipad-air-5-64gb-blue-pencil-2",
     "title": "iPad Air 5 (M1) – 64GB – Blue",
     "subtitle": "Used • 64GB • Blue • Apple Pencil 2 included • GMD 39,500",
