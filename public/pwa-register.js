@@ -692,14 +692,21 @@ function uaEnsureNotifyBanner() {
   if (isLocalDev) {
     void (async () => {
       try {
-        const hadController = Boolean(navigator.serviceWorker.controller);
-        const registrations = await navigator.serviceWorker.getRegistrations();
+        const workerUrl = new URL('service-worker.js', UA_SCRIPT_BASE_URL).href;
+        const hadController = navigator.serviceWorker.controller?.scriptURL === workerUrl;
+        const registrations = (await navigator.serviceWorker.getRegistrations()).filter(registration =>
+          registration.scope === UA_SCRIPT_BASE_URL.href &&
+          [registration.active, registration.waiting, registration.installing].some(worker => worker?.scriptURL === workerUrl)
+        );
         const hadRegistrations = registrations.length > 0;
         await Promise.all(registrations.map((registration) => registration.unregister()));
 
         if ('caches' in window) {
           const cacheKeys = await caches.keys();
-          await Promise.all(cacheKeys.map((cacheKey) => caches.delete(cacheKey)));
+          const prefix = `uncle-apple-store:${UA_SCRIPT_BASE_URL.pathname}:`;
+          const legacyKeys = ['core', 'runtime', 'images'].map(kind => `${kind}-v6-20261022-product-cards`);
+          const storeKeys = cacheKeys.filter(key => key.startsWith(prefix) || legacyKeys.includes(key));
+          await Promise.all(storeKeys.map(key => caches.delete(key)));
         }
 
         // If an old SW was controlling the page, it can keep serving stale cached responses
