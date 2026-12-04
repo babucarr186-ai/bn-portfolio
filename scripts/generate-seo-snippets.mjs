@@ -764,7 +764,7 @@ function buildProductPageHtml(config, product) {
       <div class="nav-inner">
         <a class="logo" href="${escapeAttribute(backLink)}" aria-label="Home">
           <span class="logo-badge" aria-hidden="true">
-            <img class="logo-img" src="/brand/wood-logo.webp" alt="Uncle Apple Store" width="560" height="364" loading="eager" decoding="async" />
+            <img class="logo-img" src="/brand/header-sticker.webp" alt="Uncle Apple Store" width="550" height="153" loading="eager" decoding="async" />
           </span>
         </a>
         <nav class="nav-links" aria-label="Site links">

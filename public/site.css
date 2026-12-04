@@ -72,6 +72,7 @@ a{ color: inherit; }
 }
 
 .logo{
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -82,18 +83,17 @@ a{ color: inherit; }
 }
 
 .logo-img{
-  height: 44px;
+  height: 36px;
   width: auto;
   display: block;
   object-fit: contain;
-  border-radius: 14px;
+  max-width: 100%;
 }
 
 .logo-badge{
   display: inline-flex;
   align-items: center;
   padding: 0;
-  border-radius: 16px;
   background: transparent;
   border: 0;
 }
@@ -2129,10 +2129,6 @@ body.catalog-lightbox-open{
     min-width: 0;
   }
 
-  .logo-img{
-    height: 62px;
-    max-width: min(53vw, 220px);
-  }
 
   .nav-actions{
     order: 0;
@@ -2327,10 +2323,6 @@ body.catalog-lightbox-open{
 }
 
 @media (max-width: 430px){
-  .logo-img{
-    height: 60px;
-    max-width: min(52vw, 205px);
-  }
 
   .nav-actions .btn-whatsapp{
     padding: 8px 10px;
@@ -2339,10 +2331,6 @@ body.catalog-lightbox-open{
 }
 
 @media (max-width: 350px){
-  .logo-img{
-    height: 56px;
-    max-width: 53vw;
-  }
 
   .nav-inner{
     column-gap: 8px;
@@ -2367,10 +2355,6 @@ body.catalog-lightbox-open{
     min-width: 0;
   }
 
-  .logo-img{
-    height: 36px;
-    max-width: 168px;
-  }
 
   .nav-links{
     order: 0;
