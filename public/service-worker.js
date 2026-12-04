@@ -18,7 +18,7 @@ const BASE_PATH = (() => {
 
 // CacheStorage is shared by every service worker on the origin.
 const CACHE_PREFIX = `uncle-apple-store:${BASE_PATH}:`;
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v8-wood';
 const CORE_CACHE = `${CACHE_PREFIX}core-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${CACHE_VERSION}`;
 const IMAGE_CACHE = `${CACHE_PREFIX}images-${CACHE_VERSION}`;
@@ -72,9 +72,11 @@ const CORE_PATHS = [
   'styles.css',
   'pwa-register.js',
   'manifest.json',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'favicon.svg',
+  'icons/wood-192.png',
+  'icons/wood-512.png',
+  'icons/wood-32.png',
+  'icons/wood-180.png',
+  'brand/wood-logo.webp',
 ];
 
 const CORE_URLS = CORE_PATHS.map(withBase);
@@ -317,8 +319,7 @@ self.addEventListener('push', (event) => {
 
       await self.registration.showNotification(title, {
         body,
-        icon: withBase('icons/icon-192.png'),
-        badge: withBase('icons/icon-192.png'),
+        icon: withBase('icons/wood-192.png'),
         data: { url: targetUrl },
       });
     })(),

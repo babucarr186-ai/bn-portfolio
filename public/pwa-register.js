@@ -180,6 +180,7 @@ function uaEnsureBanner({ mode }) {
 
   banner.innerHTML = `
   <div class="ua-row">
+    <img class="ua-install-logo" width="36" height="36" alt="" />
     <div class="ua-copy">
       <p class="ua-title">${title}</p>
       <p class="ua-sub">${sub}</p>
@@ -188,6 +189,8 @@ function uaEnsureBanner({ mode }) {
     <button class="ua-close" type="button" aria-label="Dismiss">×</button>
   </div>
   `;
+
+  banner.querySelector('.ua-install-logo').src = new URL('icons/wood-96.png', UA_SCRIPT_BASE_URL).href;
 
   banner.querySelector('.ua-close')?.addEventListener('click', () => {
     uaDismissForDays(14);
@@ -737,7 +740,7 @@ function uaEnsureNotifyBanner() {
       // Normalize PWA asset links (some pages are copied verbatim from /public).
       try {
         const manifestUrl = new URL('manifest.json', baseUrl).toString();
-        const touchIconUrl = new URL('icons/icon-180.png', baseUrl).toString();
+        const touchIconUrl = new URL('icons/wood-180.png', baseUrl).toString();
 
         const manifestLink = document.querySelector('link[rel="manifest"]');
         if (manifestLink) manifestLink.setAttribute('href', manifestUrl);

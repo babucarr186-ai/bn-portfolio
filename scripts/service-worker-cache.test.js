@@ -6,7 +6,7 @@ const source = readFileSync('public/service-worker.js', 'utf8');
 
 it('removes only obsolete store caches when an installed worker updates', async () => {
   const prefix = 'uncle-apple-store:/shop/:';
-  const keep = [prefix + 'core-v7', prefix + 'runtime-v7', prefix + 'images-v7',
+  const keep = [prefix + 'core-v8-wood', prefix + 'runtime-v8-wood', prefix + 'images-v8-wood',
     'uncle-apple-store:/other/:core-v6', 'staff-dashboard', 'images-user-uploads'];
   const obsolete = [prefix + 'core-v5', 'core-v6-20261022-product-cards',
     'runtime-v6-20261022-product-cards', 'images-v6-20261022-product-cards'];
