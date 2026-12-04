@@ -1717,7 +1717,7 @@ body.catalog-lightbox-open{
   position: absolute;
   top: 12px;
   left: 12px;
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
   min-width: 58px;
   padding: 8px 12px;
@@ -1735,7 +1735,7 @@ body.catalog-lightbox-open{
   position: absolute;
   top: 12px;
   right: 12px;
-  z-index: 1;
+  z-index: 3;
   appearance: none;
   border: 1px solid rgba(11,15,22,0.14);
   background: rgba(255,255,255,0.92);
@@ -1754,7 +1754,7 @@ body.catalog-lightbox-open{
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 1;
+  z-index: 3;
   width: 44px;
   height: 44px;
   border: 1px solid rgba(11,15,22,0.12);
@@ -1782,7 +1782,7 @@ body.catalog-lightbox-open{
   left: 50%;
   bottom: 14px;
   transform: translateX(-50%);
-  z-index: 1;
+  z-index: 3;
   pointer-events: none;
   display: inline-flex;
   align-items: center;
@@ -2597,7 +2597,7 @@ body.image-viewer-open{
 .image-viewer__content{
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
   box-sizing: border-box;
   display: grid;
   place-items: center;

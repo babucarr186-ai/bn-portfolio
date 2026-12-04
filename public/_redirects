@@ -5,6 +5,9 @@ http://www.uncleapplestore.com/* https://uncleapplestore.com/:splat 301!
 https://www.uncleapplestore.com/* https://uncleapplestore.com/:splat 301!
 http://uncleapplestore.com/* https://uncleapplestore.com/:splat 301!
 
+# Retired listing: no current equivalent; show current MacBook inventory.
+/p/macbooks/macbook-air-13-3-inch-2019-gold-1-6ghz-i5-8gb-128gb-3/ /macbook.html 301!
+
 # PRODUCT-URL-REDIRECTS:START
 /p/accessories/100-bill-creative-case-iphone-xs-max-2/ /p/accessories/100-bill-creative-case-iphone-xs-max-5/ 301!
 /p/accessories/100-bill-creative-case-iphone-xs-max-4/ /p/accessories/100-bill-creative-case-iphone-xs-max-5/ 301!

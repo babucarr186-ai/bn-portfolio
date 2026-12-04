@@ -25,19 +25,20 @@ describe('24-hour iPhone offer', () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it('loads the sale before expiry and the regular listing after expiry', async () => {
+  it('keeps the current on-order listing free of the expired promotion', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-10-14T15:40:44Z'));
-    const active = (await import('./data/iphones.js')).iphones[0];
-    expect(active.price).toBe(120000);
-    expect(active.originalPrice).toBe(150000);
-    expect(active.discountPercent).toBe(20);
+    const active = (await import('./data/iphones.js')).iphones.find((product) => product.seoSlug === 'iphone-18-pro-max-256gb-burgundy-brand-new-in-box-2');
+    expect(active.price).toBe(150000);
+    expect(active.originalPrice).toBeUndefined();
+    expect(active.offerExpiresAt).toBeUndefined();
+    expect(active.sold).toBe(true);
     vi.resetModules();
     vi.setSystemTime(new Date('2026-10-15T15:40:44Z'));
-    const ended = (await import('./data/iphones.js')).iphones[0];
+    const ended = (await import('./data/iphones.js')).iphones.find((product) => product.seoSlug === 'iphone-18-pro-max-256gb-burgundy-brand-new-in-box-2');
     expect(ended.price).toBe(150000);
     expect(ended.offerExpiresAt).toBeUndefined();
-    expect(ended.whatsAppMessage).toContain('150,000');
-    expect(ended.subtitle).toContain('150,000');
+    expect(ended.whatsAppMessage).toContain('current order price');
+    expect(ended.availability).toBe('Only available on order');
   });
 });

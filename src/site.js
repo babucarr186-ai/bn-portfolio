@@ -630,6 +630,7 @@ function initImageViewer() {
       left: document.body.style.left,
       right: document.body.style.right,
       overflow: document.body.style.overflow,
+      overflowX: document.body.style.overflowX,
     };
 
     document.body.classList.add('image-viewer-open');
@@ -644,13 +645,7 @@ function initImageViewer() {
 
   function unlockBodyScroll() {
     document.body.classList.remove('image-viewer-open');
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.width = '';
-    document.body.style.left = '';
-    document.body.style.right = '';
-    document.body.style.overflow = '';
-    document.body.style.overflowX = '';
+    Object.assign(document.body.style, bodyInlineStyles || {});
     bodyInlineStyles = null;
     window.scrollTo({ top: lockedScrollY, behavior: 'auto' });
   }
@@ -891,14 +886,6 @@ function initImageViewer() {
     return Math.max(0, Math.min(max, nextIndex));
   }
 
-  function clearSlides() {
-    slideImages.forEach((imgEl) => {
-      imgEl.removeAttribute('src');
-      imgEl.removeAttribute('data-src');
-      imgEl.alt = '';
-    });
-  }
-
   function syncDots() {
     if (!dotsEl) return;
     Array.from(dotsEl.children).forEach((dotEl, dotIndex) => {
@@ -990,21 +977,6 @@ function initImageViewer() {
     syncCounter();
     syncControls();
     preloadAround(galleryIndex);
-  }
-
-  function resetTrackPosition() {
-    dragOffsetX = 0;
-    clearAnimationTimer();
-
-    if (gestureFrame) {
-      window.cancelAnimationFrame(gestureFrame);
-      gestureFrame = 0;
-    }
-
-    if (trackEl) {
-      trackEl.style.transition = '';
-      setTrackPosition(TRACK_CENTER, 0);
-    }
   }
 
   function applyDragOffset(offsetX) {

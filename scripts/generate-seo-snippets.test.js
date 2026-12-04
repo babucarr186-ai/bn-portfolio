@@ -41,8 +41,8 @@ describe('SEO description helpers', () => {
     expect(description).toBe('128GB • Like new • Battery 89% Clean condition, strong battery. Factory unlocked. Dual SIM (SIM + eSIM).');
   });
 
-  it('uses the current Gambian WhatsApp number', () => {
-    expect(whatsappNumber).toBe('220833013139');
+  it('uses the owner-confirmed German WhatsApp number', () => {
+    expect(whatsappNumber).toBe('4915679652076');
   });
 
   it('identifies the product seller as Uncle Apple Store', () => {
@@ -64,7 +64,7 @@ describe('SEO description helpers', () => {
       '@id': 'https://uncleapplestore.com/#store',
       name: 'Uncle Apple Store',
       url: 'https://uncleapplestore.com/',
-      telephone: '+220833013139',
+      telephone: '+4915679652076',
     });
   });
 

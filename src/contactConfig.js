@@ -1,3 +1,4 @@
+// Owner confirmed Germany as the order recipient on 2026-12-04.
 export const WHATSAPP_NUMBER_E164 = '4915679652076';
 export const WHATSAPP_DISPLAY = '+49 1567 9652076';
 export const GERMANY_WHATSAPP_NUMBER_E164 = '4915679652076';
