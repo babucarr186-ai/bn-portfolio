@@ -61,10 +61,10 @@ export default function Header() {
           <a className="ua-header__brand" href="./index.html" aria-label="Uncle Apple Store">
             <img
               className="ua-header__logo"
-              src={`${import.meta.env.BASE_URL || './'}logo.jpeg`}
+              src={`${import.meta.env.BASE_URL || './'}icons/wood-maskable-192.png`}
               alt="Uncle Apple Store"
-              width="560"
-              height="319"
+              width="192"
+              height="192"
               loading="eager"
               decoding="async"
             />

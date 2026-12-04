@@ -21,7 +21,7 @@ function withoutExt(filePath) {
   return String(filePath || '').replace(/\.[^.]+$/, '');
 }
 
-function fallbackExtFor(pathNoQuery) {
+function fallbackExtFor() {
   // Always use optimized JPG fallbacks to keep file sizes small.
   // (Our generator flattens transparent PNGs onto white for visual consistency.)
   return 'jpg';
@@ -444,7 +444,6 @@ function buildCatalogBadges(product, details) {
   const battery = normalizeBattery(product?.batteryHealth);
   const color = product?.color ? toTitleCase(product.color) : '';
   const condition = details?.conditionLabel || normalizeCondition(product?.condition);
-  const description = normalizeSpace(product?.description);
   const authenticity = normalizeSpace(product?.authenticity || product?.parts);
 
   pushBadge(battery);
@@ -657,6 +656,7 @@ function ensureCatalogLightbox() {
       left: document.body.style.left,
       right: document.body.style.right,
       overflow: document.body.style.overflow,
+      overflowX: document.body.style.overflowX,
     };
 
     document.body.classList.add('catalog-lightbox-open');
@@ -671,13 +671,7 @@ function ensureCatalogLightbox() {
 
   function unlockBodyScroll() {
     document.body.classList.remove('catalog-lightbox-open');
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.width = '';
-    document.body.style.left = '';
-    document.body.style.right = '';
-    document.body.style.overflow = '';
-    document.body.style.overflowX = '';
+    Object.assign(document.body.style, bodyInlineStyles || {});
     bodyInlineStyles = null;
     window.scrollTo({ top: lockedScrollY, behavior: 'auto' });
   }
@@ -692,14 +686,6 @@ function ensureCatalogLightbox() {
       const preloaded = new Image();
       preloaded.decoding = 'async';
       preloaded.src = src;
-    });
-  }
-
-  function clearSlides() {
-    slideImages.forEach((slideImg) => {
-      slideImg.removeAttribute('src');
-      slideImg.removeAttribute('data-src');
-      slideImg.alt = '';
     });
   }
 
@@ -754,17 +740,6 @@ function ensureCatalogLightbox() {
 
     counter.hidden = false;
     counter.textContent = `${galleryIndex + 1} / ${gallerySources.length}`;
-  }
-
-  function resetTrackPosition() {
-    dragOffsetX = 0;
-    clearAnimationTimer();
-    if (gestureFrame) {
-      window.cancelAnimationFrame(gestureFrame);
-      gestureFrame = 0;
-    }
-    track.style.transition = '';
-    setTrackPosition(TRACK_CENTER, 0);
   }
 
   function applyDragOffset(offsetX) {
@@ -1218,10 +1193,10 @@ export function renderCatalog({
       nextBtn.setAttribute('aria-label', `Next photo for ${titleText}`);
       nextBtn.textContent = '›';
 
-      prevBtn.addEventListener('click', (event) => {
+      prevBtn.addEventListener('click', () => {
         updateSlider(currentImageIndex - 1);
       });
-      nextBtn.addEventListener('click', (event) => {
+      nextBtn.addEventListener('click', () => {
         updateSlider(currentImageIndex + 1);
       });
 

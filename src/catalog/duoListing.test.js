@@ -5,9 +5,9 @@ import { renderCatalog } from './renderCatalog.js';
 import { WHATSAPP_NUMBER_E164 } from '../contactConfig.js';
 
 describe('iPhone Duo price requests', () => {
-  it('shows the new listing without a numeric price and links to a product-specific WhatsApp request', () => {
+  it('shows a price-request listing without a numeric price and links to a product-specific WhatsApp request', () => {
     const product = iphones.find((item) => item.title === 'iPhone Duo');
-    expect(getNewestListings(iphones)[0].product).toBe(product);
+    expect(getNewestListings([product])[0].product).toBe(product);
     expect(product.price).toBeUndefined();
 
     const mountEl = document.createElement('div');

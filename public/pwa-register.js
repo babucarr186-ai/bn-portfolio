@@ -45,7 +45,6 @@ function uaIsStandalone() {
     // ignore
   }
   // iOS Safari legacy
-  // eslint-disable-next-line no-undef
   return Boolean(window.navigator && window.navigator.standalone);
 }
 
@@ -180,6 +179,7 @@ function uaEnsureBanner({ mode }) {
 
   banner.innerHTML = `
   <div class="ua-row">
+    <img class="ua-install-logo" width="36" height="36" alt="" />
     <div class="ua-copy">
       <p class="ua-title">${title}</p>
       <p class="ua-sub">${sub}</p>
@@ -188,6 +188,8 @@ function uaEnsureBanner({ mode }) {
     <button class="ua-close" type="button" aria-label="Dismiss">×</button>
   </div>
   `;
+
+  banner.querySelector('.ua-install-logo').src = new URL('icons/wood-96.png', UA_SCRIPT_BASE_URL).href;
 
   banner.querySelector('.ua-close')?.addEventListener('click', () => {
     uaDismissForDays(14);
@@ -692,14 +694,21 @@ function uaEnsureNotifyBanner() {
   if (isLocalDev) {
     void (async () => {
       try {
-        const hadController = Boolean(navigator.serviceWorker.controller);
-        const registrations = await navigator.serviceWorker.getRegistrations();
+        const workerUrl = new URL('service-worker.js', UA_SCRIPT_BASE_URL).href;
+        const hadController = navigator.serviceWorker.controller?.scriptURL === workerUrl;
+        const registrations = (await navigator.serviceWorker.getRegistrations()).filter(registration =>
+          registration.scope === UA_SCRIPT_BASE_URL.href &&
+          [registration.active, registration.waiting, registration.installing].some(worker => worker?.scriptURL === workerUrl)
+        );
         const hadRegistrations = registrations.length > 0;
         await Promise.all(registrations.map((registration) => registration.unregister()));
 
         if ('caches' in window) {
           const cacheKeys = await caches.keys();
-          await Promise.all(cacheKeys.map((cacheKey) => caches.delete(cacheKey)));
+          const prefix = `uncle-apple-store:${UA_SCRIPT_BASE_URL.pathname}:`;
+          const legacyKeys = ['core', 'runtime', 'images'].map(kind => `${kind}-v6-20261022-product-cards`);
+          const storeKeys = cacheKeys.filter(key => key.startsWith(prefix) || legacyKeys.includes(key));
+          await Promise.all(storeKeys.map(key => caches.delete(key)));
         }
 
         // If an old SW was controlling the page, it can keep serving stale cached responses
@@ -730,7 +739,7 @@ function uaEnsureNotifyBanner() {
       // Normalize PWA asset links (some pages are copied verbatim from /public).
       try {
         const manifestUrl = new URL('manifest.json', baseUrl).toString();
-        const touchIconUrl = new URL('icons/icon-180.png', baseUrl).toString();
+        const touchIconUrl = new URL('icons/wood-180.png', baseUrl).toString();
 
         const manifestLink = document.querySelector('link[rel="manifest"]');
         if (manifestLink) manifestLink.setAttribute('href', manifestUrl);

@@ -643,6 +643,9 @@ function buildProductPageHtml(config, product) {
   return `<!doctype html>
 <html lang="en">
 <head>
+  <link rel="icon" sizes="32x32" type="image/png" href="../../../icons/wood-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../icons/wood-180.png" />
+  <link rel="manifest" href="../../../manifest.json" />
   <script defer src="../../../referral.js"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -761,7 +764,7 @@ function buildProductPageHtml(config, product) {
       <div class="nav-inner">
         <a class="logo" href="${escapeAttribute(backLink)}" aria-label="Home">
           <span class="logo-badge" aria-hidden="true">
-            <img class="logo-img" src="/logo.jpeg" alt="Uncle Apple" width="560" height="319" loading="eager" decoding="async" />
+            <img class="logo-img" src="/brand/header-sticker.webp" alt="Uncle Apple Store" width="550" height="153" loading="eager" decoding="async" />
           </span>
         </a>
         <nav class="nav-links" aria-label="Site links">
@@ -918,6 +921,18 @@ function buildSitemapProductBlock(urls) {
   return `<!-- SEO-PRODUCT-URLS:START -->\n${urls.map((url) => `  <url>\n    <loc>${escapeHtml(url)}</loc>\n    <priority>0.3</priority>\n  </url>`).join('\n')}\n<!-- SEO-PRODUCT-URLS:END -->`;
 }
 
+export function updateSitemapContent(raw, urls) {
+  const productUrls = new Set(urls);
+  const seen = new Set();
+  const manual = stripGeneratedSitemapBlock(raw).replace(/<url>[\s\S]*?<\/url>/g, (entry) => {
+    const url = entry.match(/<loc>(.*?)<\/loc>/)?.[1];
+    if (productUrls.has(url) || seen.has(url)) return '';
+    seen.add(url);
+    return entry;
+  });
+  return manual.replace(/\s*<\/urlset>\s*$/i, `\n${buildSitemapProductBlock([...productUrls])}\n</urlset>\n`);
+}
+
 async function updateSitemap() {
   const sitemapPath = resolve(projectRoot, 'public', 'sitemap.xml');
   const raw = await readFile(sitemapPath, 'utf8');
@@ -929,7 +944,7 @@ async function updateSitemap() {
     });
   });
 
-  const next = stripGeneratedSitemapBlock(raw).replace(/\s*<\/urlset>\s*$/i, `\n${buildSitemapProductBlock(urls)}\n</urlset>\n`);
+  const next = updateSitemapContent(raw, urls);
   await writeFile(sitemapPath, next, 'utf8');
 }
 
@@ -952,6 +967,12 @@ export async function generateSeoSnippets() {
     await mkdir(outDir, { recursive: true });
     await writeFile(resolve(outDir, 'index.html'), buildStaticProductRedirectHtml(to), 'utf8');
   }
+  // This historical 128GB listing has no current equivalent. Keep its old URL
+  // usable without advertising stale stock or pointing to a different device.
+  const retiredPath = '/p/macbooks/macbook-air-13-3-inch-2019-gold-1-6ghz-i5-8gb-128gb-3/';
+  const retiredDir = resolve(projectRoot, 'public', retiredPath.slice(1));
+  await mkdir(retiredDir, { recursive: true });
+  await writeFile(resolve(retiredDir, 'index.html'), buildStaticProductRedirectHtml('/macbook.html'), 'utf8');
   await updateSitemap();
   const redirectsPath = resolve(projectRoot, 'public/_redirects');
   const existingRedirects = await readFile(redirectsPath, 'utf8');

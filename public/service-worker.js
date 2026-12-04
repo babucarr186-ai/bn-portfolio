@@ -7,11 +7,6 @@
   - Network-first for HTML navigations
 */
 
-const CACHE_VERSION = 'v6-20261022-product-cards';
-const CORE_CACHE = `core-${CACHE_VERSION}`;
-const RUNTIME_CACHE = `runtime-${CACHE_VERSION}`;
-const IMAGE_CACHE = `images-${CACHE_VERSION}`;
-
 const BASE_PATH = (() => {
   try {
     const p = new URL(self.registration.scope).pathname;
@@ -20,6 +15,15 @@ const BASE_PATH = (() => {
     return '/';
   }
 })();
+
+// CacheStorage is shared by every service worker on the origin.
+const CACHE_PREFIX = `uncle-apple-store:${BASE_PATH}:`;
+const CACHE_VERSION = 'v8-wood';
+const CORE_CACHE = `${CACHE_PREFIX}core-${CACHE_VERSION}`;
+const RUNTIME_CACHE = `${CACHE_PREFIX}runtime-${CACHE_VERSION}`;
+const IMAGE_CACHE = `${CACHE_PREFIX}images-${CACHE_VERSION}`;
+const CURRENT_CACHES = new Set([CORE_CACHE, RUNTIME_CACHE, IMAGE_CACHE]);
+const LEGACY_CACHES = new Set(['core', 'runtime', 'images'].map(kind => `${kind}-v6-20261022-product-cards`));
 
 function withBase(path) {
   if (!path) return BASE_PATH;
@@ -68,9 +72,11 @@ const CORE_PATHS = [
   'styles.css',
   'pwa-register.js',
   'manifest.json',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'favicon.svg',
+  'icons/wood-192.png',
+  'icons/wood-512.png',
+  'icons/wood-32.png',
+  'icons/wood-180.png',
+  'brand/wood-logo.webp',
 ];
 
 const CORE_URLS = CORE_PATHS.map(withBase);
@@ -113,7 +119,7 @@ self.addEventListener('activate', (event) => {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((key) => ![CORE_CACHE, RUNTIME_CACHE, IMAGE_CACHE].includes(key))
+          .filter((key) => LEGACY_CACHES.has(key) || (key.startsWith(CACHE_PREFIX) && !CURRENT_CACHES.has(key)))
           .map((key) => caches.delete(key)),
       );
 
@@ -144,6 +150,11 @@ function isDataFilePath(pathname) {
   return /\.(json|txt|csv)$/i.test(pathname || '');
 }
 
+async function matchStoreCache(request, primaryCache = RUNTIME_CACHE) {
+  return (await caches.match(request, { cacheName: primaryCache })) ||
+    caches.match(request, { cacheName: CORE_CACHE });
+}
+
 async function cachePut(cacheName, request, response) {
   try {
     const cache = await caches.open(cacheName);
@@ -163,12 +174,12 @@ async function networkFirst(request) {
     }
     return response;
   } catch {
-    const cached = await caches.match(request);
+    const cached = await matchStoreCache(request);
     if (cached) return cached;
 
     // If this is a navigation, try a cached homepage as a last resort.
     if (request.mode === 'navigate') {
-      const fallback = await caches.match(withBase('index.html'));
+      const fallback = await matchStoreCache(withBase('index.html'));
       if (fallback) return fallback;
     }
 
@@ -177,7 +188,7 @@ async function networkFirst(request) {
 }
 
 async function staleWhileRevalidate(request) {
-  const cached = await caches.match(request);
+  const cached = await matchStoreCache(request);
   const fetchPromise = (async () => {
     try {
       const response = await fetch(request);
@@ -194,7 +205,7 @@ async function staleWhileRevalidate(request) {
 }
 
 async function cacheFirstImage(request) {
-  const cached = await caches.match(request);
+  const cached = await matchStoreCache(request, IMAGE_CACHE);
   if (cached) return cached;
 
   try {
@@ -263,7 +274,7 @@ self.addEventListener('fetch', (event) => {
   // Default: try cache, then network.
   event.respondWith(
     (async () => {
-      const cached = await caches.match(request);
+      const cached = await matchStoreCache(request);
       if (cached) return cached;
       try {
         const response = await fetch(request);
@@ -308,8 +319,7 @@ self.addEventListener('push', (event) => {
 
       await self.registration.showNotification(title, {
         body,
-        icon: withBase('icons/icon-192.png'),
-        badge: withBase('icons/icon-192.png'),
+        icon: withBase('icons/wood-192.png'),
         data: { url: targetUrl },
       });
     })(),
