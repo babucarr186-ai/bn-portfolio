@@ -14,7 +14,7 @@ export function buildProductRedirectBlock(redirects, currentPaths) {
 }
 
 export function buildStaticProductRedirectHtml(target) {
-  if (!productPathPattern.test(target)) throw new Error(`Invalid product redirect target: ${target}`);
+  if (!productPathPattern.test(target) && target !== '/macbook.html') throw new Error(`Invalid product redirect target: ${target}`);
   return `<!doctype html>
 <html lang="en">
 <head>

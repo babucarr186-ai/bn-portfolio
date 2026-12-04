@@ -50,7 +50,6 @@ html[data-category="giftcards"] #product-apple-gift-card-1 { scroll-margin-top: 
 @media (min-width: 860px) { .gift-card-info-grid { grid-template-columns: 1fr 1fr; gap: 48px; } }
 @media (max-width: 640px) {
   html[data-category="giftcards"] .nav-inner { padding-block: 4px; row-gap: 0; }
-  html[data-category="giftcards"] .nav .logo-img { height: 42px; }
   html[data-category="giftcards"] .nav-links.nav-links--catbar { padding-block: 2px; }
   html[data-category="giftcards"] .nav-links.nav-links--catbar a { min-height: 48px; padding-block: 4px; gap: 4px; }
   html[data-category="giftcards"] .nav-links--catbar .nav-catbar__icon,

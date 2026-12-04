@@ -10,7 +10,7 @@ describe('buildCatalogCardSummary', () => {
       price: 21000,
     });
 
-    expect(result.summary).toBe('256GB • Excellent • Battery 83%');
+    expect(result.summary).toBe('256GB • Very Clean • Battery 83%');
     expect(result.note).toContain('Very clean condition, good battery.');
     expect(result.note).toContain('Factory unlocked.');
     expect(result.note).toContain('Dual SIM (SIM + eSIM).');
@@ -30,7 +30,7 @@ describe('buildCatalogCardSummary', () => {
 });
 
 describe('renderRecommendationRail', () => {
-  it('mounts the rail before enabling autoplay clones', () => {
+  it('mounts each recommendation once for manual scrolling', () => {
     const mountEl = document.createElement('div');
     document.body.appendChild(mountEl);
 
@@ -62,8 +62,8 @@ describe('renderRecommendationRail', () => {
     expect(section).toBeInTheDocument();
     expect(rail).toBeInTheDocument();
     expect(rail?.isConnected).toBe(true);
-    expect(rail?.querySelectorAll('.catalog-rail-card').length).toBe(4);
-    expect(rail?.querySelectorAll('.catalog-rail-card-clone').length).toBe(2);
+    expect(rail?.querySelectorAll('.catalog-rail-card').length).toBe(2);
+    expect(rail?.querySelectorAll('.catalog-rail-card-clone').length).toBe(0);
 
     mountEl.remove();
   });
@@ -104,7 +104,7 @@ describe('renderCatalog', () => {
     mountEl.remove();
   });
 
-  it('gives Buy Now a direct WhatsApp href even without the helper', () => {
+  it('keeps Details linked to the permanent product page without the WhatsApp helper', () => {
     const previousHelper = window.setWhatsAppHref;
     const mountEl = document.createElement('div');
     document.body.appendChild(mountEl);
@@ -127,8 +127,9 @@ describe('renderCatalog', () => {
     const buyNow = mountEl.querySelector('.catalog-actions a.btn-primary');
 
     expect(buyNow).toBeInTheDocument();
-    expect(buyNow?.getAttribute('href')).toContain('https://wa.me/220833013139?text=');
-    expect(buyNow?.getAttribute('target')).toBe('_blank');
+    expect(buyNow?.textContent).toBe('Details');
+    expect(buyNow?.getAttribute('href')).toBe('/p/iphones/iphone-12-128gb/');
+    expect(buyNow?.getAttribute('target')).toBeNull();
 
     if (previousHelper) {
       window.setWhatsAppHref = previousHelper;

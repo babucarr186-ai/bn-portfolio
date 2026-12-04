@@ -39,7 +39,7 @@ export default function StorefrontHeroSlider() {
     if (isPaused || storefrontHeroSlides.length <= 1) return undefined;
 
     const timeoutId = window.setTimeout(() => {
-      goToNext();
+      setActiveIndex((index) => (index + 1) % storefrontHeroSlides.length);
     }, AUTOPLAY_DELAY_MS);
 
     return () => window.clearTimeout(timeoutId);

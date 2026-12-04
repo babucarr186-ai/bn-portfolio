@@ -45,7 +45,6 @@ function uaIsStandalone() {
     // ignore
   }
   // iOS Safari legacy
-  // eslint-disable-next-line no-undef
   return Boolean(window.navigator && window.navigator.standalone);
 }
 

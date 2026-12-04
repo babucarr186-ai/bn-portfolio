@@ -52,14 +52,14 @@ export const storefrontHeroSlides = [
   },
   {
     id: 'iphone-16-purple',
-    eyebrow: 'New colour',
-    title: 'iPhone 16 Purple',
-    subtitle: 'Beautiful colour. Powerful everyday performance.',
+    eyebrow: 'iPhone 16',
+    title: 'iPhone 16 Ultramarine',
+    subtitle: 'A18 chip. 48MP Fusion camera.',
     ctaLabel: 'Shop iPhones',
     href: '#inventory',
     image: {
       src: `${base}hero/iphone-16-purple.webp`,
-      alt: 'Purple iPhone 16 viewed from the back',
+      alt: 'Ultramarine iPhone 16 viewed from the back',
       width: 1179,
       height: 1178,
     },
