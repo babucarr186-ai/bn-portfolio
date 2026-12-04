@@ -643,6 +643,9 @@ function buildProductPageHtml(config, product) {
   return `<!doctype html>
 <html lang="en">
 <head>
+  <link rel="icon" sizes="32x32" type="image/png" href="../../../icons/wood-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../icons/wood-180.png" />
+  <link rel="manifest" href="../../../manifest.json" />
   <script defer src="../../../referral.js"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -761,7 +764,7 @@ function buildProductPageHtml(config, product) {
       <div class="nav-inner">
         <a class="logo" href="${escapeAttribute(backLink)}" aria-label="Home">
           <span class="logo-badge" aria-hidden="true">
-            <img class="logo-img" src="/logo.jpeg" alt="Uncle Apple" width="560" height="319" loading="eager" decoding="async" />
+            <img class="logo-img" src="/brand/wood-logo.webp" alt="Uncle Apple Store" width="560" height="364" loading="eager" decoding="async" />
           </span>
         </a>
         <nav class="nav-links" aria-label="Site links">

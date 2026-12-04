@@ -4,7 +4,7 @@ import './StorefrontHeroSlider.css';
 
 const AUTOPLAY_DELAY_MS = 5000;
 const SWIPE_THRESHOLD_PX = 56;
-const STORE_LOGO_SRC = `${import.meta.env.BASE_URL || './'}logo.jpeg`;
+const STORE_LOGO_SRC = `${import.meta.env.BASE_URL || './'}icons/wood-maskable-192.png`;
 
 function ArrowIcon({ direction }) {
   return (
@@ -155,7 +155,7 @@ export default function StorefrontHeroSlider() {
                     <div className="uas-hero__content">
                       <div className="uas-hero__copy">
                         <div className="uas-hero__brand">
-                          <img className="uas-hero__brandLogo" src={STORE_LOGO_SRC} alt="Uncle Apple Store" width="560" height="319" loading="eager" decoding="async" />
+                          <img className="uas-hero__brandLogo" src={STORE_LOGO_SRC} alt="Uncle Apple Store" width="192" height="192" loading="eager" decoding="async" />
                           <span className="uas-hero__brandText">Uncle Apple Store</span>
                         </div>
 
