@@ -1,0 +1,29 @@
+name: Owner profit reporting checks
+on:
+  pull_request:
+    paths:
+      - 'public/admin/**'
+      - 'scripts/*profit*'
+      - 'scripts/dashboard-*'
+      - '.github/workflows/owner-profit-insights.yml'
+permissions:
+  contents: read
+jobs:
+  reporting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/sale-profit.test.mjs && node scripts/dashboard-performance.test.mjs
+      - run: node scripts/build-dashboard.mjs
+      - run: npx eslint public/admin/app.js public/admin/performance.js public/admin/sale-profit.js
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Synthetic owner UI only; no production database writes
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory public/admin > /tmp/dashboard-server.log 2>&1 &
+          node scripts/dashboard-ui.test.cjs

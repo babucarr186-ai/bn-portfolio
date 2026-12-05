@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0c0b10">
   <title>Shop dashboard · Uncle Apple Store</title>
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
   <div class="shell">
@@ -154,7 +154,7 @@
               <button class="primary" type="submit">Record payment</button>
             </form>
           </div>
-          <div class="panel"><div class="toolbar"><h3>Sales ledger</h3><button id="export-sales" class="subtle" type="button">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Total</th><th>Collected</th><th>Outstanding</th><th>Customer / Receipt</th></tr></thead><tbody id="sales-rows"></tbody></table></div></div>
+          <div class="panel"><div class="toolbar"><h3>Sales ledger</h3><label class="ledger-scope-label">Show<select id="ledger-scope"><option value="all">All sales</option><option value="selected">Dashboard period</option></select></label><button id="export-sales" class="subtle" type="button">Export CSV</button></div><div id="ledger-period-summary" aria-live="polite"></div><div class="table-wrap"><table class="sales-ledger"><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Buying Cost</th><th>Sale Price / Total</th><th>Gross Profit</th><th>Profit Margin</th><th>Collected</th><th>Outstanding</th><th>Customer / Receipt</th></tr></thead><tbody id="sales-rows"></tbody></table></div></div>
         </section>
         <section class="view" id="view-damages" hidden>
           <div class="section-heading"><h1 tabindex="-1">Damages & losses</h1><p>Write off damaged or missing stock. Record repair bills separately under Expenses.</p></div>
@@ -214,6 +214,11 @@
         <div id="detail-body" class="dialog-body"></div>
         <div class="dialog-actions"><button id="detail-edit" class="subtle" type="button">Edit details</button><button id="detail-sale" class="primary" type="button">Record sale</button></div>
       </dialog>
+      <dialog id="sale-detail-dialog" aria-labelledby="sale-detail-title">
+        <div class="dialog-head"><h2 id="sale-detail-title">Sale breakdown</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close sale breakdown">×</button></div>
+        <div id="sale-detail-body" class="dialog-body"></div>
+        <div class="dialog-actions"><button type="button" id="sale-detail-receipt" class="primary">Receipt</button></div>
+      </dialog>
       <dialog id="scan-dialog" aria-labelledby="scan-title">
         <div class="dialog-head"><h2 id="scan-title">Scan barcode</h2><button id="close-scan" type="button" class="icon-button" aria-label="Close scanner">×</button></div>
         <div class="dialog-body">
@@ -230,6 +235,6 @@
     </main>
     <footer>Uncle Apple Store · Internal records only · <a href="https://uncleapplestore.com/">Return to shop</a></footer>
   </div>
-  <script type="module" src="./app.js?v=8"></script>
+  <script type="module" src="./app.js?v=9"></script>
 </body>
 </html>

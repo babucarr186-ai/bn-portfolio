@@ -1,3 +1,4 @@
+import { saleProfit, toCents } from './sale-profit.js';
 import { openReceipt } from './receipts.js';
 import { renderInsights } from './insights.js';
 import { initProductAssist } from './product-assist.js';
@@ -221,25 +222,43 @@ function drawProductOptions() {
   options($('#damage-product'), available, productLabel, 'Choose a product');
 }
 
+let ledgerPeriod = null;
+function ledgerSales() {
+  const sales=[...state.sales,...state.cancelledSales].sort(byLatest);
+  return $('#ledger-scope').value==='selected'&&ledgerPeriod?sales.filter(s=>s.date>=ledgerPeriod.from&&s.date<=ledgerPeriod.to):sales;
+}
 function drawSales() {
-  const sales = [...state.sales, ...state.cancelledSales].sort(byLatest);
-  $('#sales-rows').innerHTML = sales.length ? sales.map((s) =>
-    '<tr><td>' + rowText(s.date) + '</td><td><strong>' + rowText(s.productName) +
-    '</strong><small>' + rowText(s.sku) + '</small></td><td>' + s.quantity +
-    '</td><td>' + money(s.totalGmd) + '</td><td>' + money(s.paidGmd) +
-    '</td><td>' + (s.cancelledAt ? '—' : money(remaining(s))) + '</td><td>' + rowText(s.customer) +
-    (s.cancelledAt
-      ? '<small>Cancelled · Refunded ' + money(s.refundedGmd) + '</small>'
-      : '<br><button type="button" class="text-button" data-receipt="' + escapeHtml(s.id) +
-        '">Receipt</button> <button type="button" class="text-button" data-cancel-sale="' +
-        escapeHtml(s.id) + '">Cancel &amp; restock</button>') + '</td></tr>').join('')
-    : emptyRow(7);
+  if(state.member?.role!=='owner') {$('#sales-rows').innerHTML=emptyRow(10,'Owner access required.');$('#ledger-period-summary').replaceChildren();return;}
+  const sales = ledgerSales();
+  $('#sales-rows').innerHTML = sales.length ? sales.map(s=>{
+    const a=saleProfit(s),profit=a.profit===null?'Profit unavailable':money(a.profit),margin=a.margin===null?'Unavailable':a.margin.toFixed(1)+'%';
+    const actions=s.cancelledAt?'<small>Cancelled · Refunded '+money(s.refundedGmd)+'</small>':'<br><button type="button" class="text-button" data-receipt="'+escapeHtml(s.id)+'">Receipt</button> <button type="button" class="text-button" data-cancel-sale="'+escapeHtml(s.id)+'">Cancel &amp; restock</button>';
+    return '<tr data-sale-row="'+escapeHtml(s.id)+'"'+(s.cancelledAt?' class="cancelled-sale"':'')+'><td>'+rowText(s.date)+'</td><td><button type="button" class="text-button sale-breakdown" data-sale-detail="'+escapeHtml(s.id)+'">'+rowText(s.productName)+'</button><small>'+rowText(s.sku)+'</small></td><td>'+escapeHtml(s.quantity)+'</td><td>'+(a.cost===null?'Cost unavailable':money(a.cost)+'<small>'+money(a.unitCost)+' / unit</small>')+'</td><td>'+money(s.totalGmd)+'</td><td class="profit-value '+(a.profit<0?'negative':a.profit>0?'positive':'')+'">'+profit+(s.cancelledAt?'<small>Cancelled · excluded from totals</small>':'')+'</td><td>'+margin+'</td><td>'+money(s.paidGmd)+'</td><td>'+(s.cancelledAt?'—':money(remaining(s)))+'</td><td>'+rowText(s.customer)+actions+'</td></tr>';
+  }).join(''):emptyRow(10,'No sales in this view. Choose All sales to see other dates.');
+  const selected=sales.filter(s=>!s.cancelledAt);
+  // Sum the displayed, already date-filtered records without building a second historical date series.
+  let revenue=0,cost=0,verifiedRevenue=0,units=0,missing=0;
+  for(const sale of selected){const a=saleProfit(sale);if(a.revenue===null)continue;revenue+=toCents(a.revenue);units+=Number.isSafeInteger(sale.quantity)&&sale.quantity>0?sale.quantity:0;if(a.cost===null){missing++;continue;}cost+=toCents(a.cost);verifiedRevenue+=toCents(a.revenue);}
+  const label=$('#ledger-scope').value==='selected'&&ledgerPeriod?ledgerPeriod.from+' — '+ledgerPeriod.to:'All recorded sales';
+  const values=[['Revenue',money(revenue/100)],['Cost of goods sold',missing?'Cost unavailable':money(cost/100)],['Gross profit',missing?'Profit unavailable':money((revenue-cost)/100)],['Gross margin',missing||!revenue?'Unavailable':((revenue-cost)/revenue*100).toFixed(1)+'%'],['Units sold',units]];
+  $('#ledger-period-summary').innerHTML='<p class="fine">'+escapeHtml(label)+' · cancelled sales excluded</p><div class="ledger-totals">'+values.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div>'+(missing?'<p class="notice">'+missing+' sales are missing captured cost data. Verified profit '+money((verifiedRevenue-cost)/100)+' covers '+(selected.length-missing)+' sales only; it is not full-period profit.</p>':'');
   $('#sales-rows').querySelectorAll('[data-receipt]').forEach(button => button.addEventListener('click', () => {
     try { openReceipt(state.sales.find(s => s.id === button.dataset.receipt)); } catch(error) { notice(error.message, true); }
   }));
-  options($('#payment-sale'), sales.filter((s) => !s.cancelledAt && remaining(s) > 0),
-    (s) => s.productName + ' · ' + (s.customer || s.date) + ' · ' + money(remaining(s)) + ' remaining',
-    'Choose an unpaid sale');
+  options($('#payment-sale'), state.sales.filter(s=>!s.cancelledAt&&remaining(s)>0),s=>s.productName+' · '+(s.customer||s.date)+' · '+money(remaining(s))+' remaining','Choose an unpaid sale');
+}
+function openSaleDetail(id){
+  if(state.member?.role!=='owner')return;
+  const sale=[...state.sales,...state.cancelledSales].find(s=>s.id===id);if(!sale)return;
+  const a=saleProfit(sale),product=state.products.find(p=>p.id===sale.productId);
+  $('#sale-detail-title').textContent=sale.productName||'Sale breakdown';
+  const details=[['Sale date',sale.date],['Sale reference',sale.id],['Buying cost per unit',a.unitCost===null?'Cost unavailable':money(a.unitCost)],['Quantity',sale.quantity],['Total buying cost',a.cost===null?'Cost unavailable':money(a.cost)],['Selling price / total',money(sale.totalGmd)],['Gross profit',a.profit===null?'Profit unavailable':money(a.profit)],['Gross margin',a.margin===null?'Unavailable':a.margin.toFixed(1)+'%'],['Collected',money(sale.paidGmd)],['Outstanding',sale.cancelledAt?'Cancelled':money(remaining(sale))],['Customer',sale.customer||'Not recorded'],['Cost source',a.costSource],['Exact product record',sale.productId||'Unavailable']];
+  // Link by productId, never by name; current identifier metadata is labelled and never used to infer historical cost.
+  if(product?.serialNumber||product?.imei)details.push(['Linked inventory identifier (current)',[product.serialNumber,product.imei].filter(Boolean).join(' · ')]);
+  $('#sale-detail-body').innerHTML=(sale.cancelledAt?'<p class="notice">Cancelled sale. Original amounts are shown for history and excluded from performance totals.</p>':'')+'<dl class="detail-grid">'+details.map(([k,v])=>'<div><dt>'+escapeHtml(k)+'</dt><dd>'+escapeHtml(v)+'</dd></div>').join('')+'</dl>';
+  $('#sale-detail-receipt').hidden=!!sale.cancelledAt;
+  $('#sale-detail-receipt').onclick=()=>{try{openReceipt(sale);}catch(error){notice(error.message,true);}};
+  $('#sale-detail-dialog').showModal();
 }
 
 async function cancelSale(sale) {
@@ -826,6 +845,9 @@ function attachActions() {
       serialNumber: p.serialNumber || '', imei: p.imei || '',
       costGmd: p.unitCostGmd, priceGmd: p.unitPriceGmd, receivedOn: p.receivedOn, notes: p.notes || ''
     }))));
+  $('#ledger-scope').addEventListener('change',drawSales);
+  document.addEventListener('owner-reporting-period',event=>{ledgerPeriod=event.detail;drawSales();});
+  $('#sales-rows').addEventListener('click',event=>{if(event.target.closest('[data-receipt],[data-cancel-sale]'))return;const row=event.target.closest('[data-sale-row]');if(row)openSaleDetail(row.dataset.saleRow);});
   $('#sales-rows').addEventListener('click', async (event) => {
     const button = event.target.closest('button[data-cancel-sale]');
     if (!button || state.member?.role !== 'owner') return;
@@ -879,7 +901,7 @@ function attachActions() {
     const button = form.querySelector('button[type=submit]');
     button.disabled = true;
     try { await signInWithEmailAndPassword(state.auth, formValue(form, 'email'), formValue(form, 'password')); form.reset(); }
-    catch (_err) { notice('Login failed. Check your email, password or account access.', true); }
+    catch { notice('Login failed. Check your email, password or account access.', true); }
     finally { button.disabled = false; }
   });
 
