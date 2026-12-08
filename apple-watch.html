@@ -122,6 +122,25 @@
     }
   </script>
   <link rel="stylesheet" href="/site.css?v=20260301" />
+  <style>
+    .watch-ad {
+      display: block;
+      width: min(100% - 20px, 910px);
+      height: auto;
+      margin-inline: auto;
+      border-radius: 1.5rem;
+      background: #000;
+    }
+    .storefront-hero + #inventory {
+      padding-top: clamp(16px, 2vw, 28px);
+    }
+    @media (max-width: 760px) {
+      .watch-ad {
+        width: calc(100% - 12px);
+        border-radius: 1.15rem;
+      }
+    }
+  </style>
 
 
 
@@ -540,36 +559,21 @@
   </header>
 
   <main id="top">
-    <section class="hero hero-compact">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <h1>Buy Apple Watch in Gambia</h1>
-            <p class="sub">Shop Apple Watch listings with fast support and delivery to Banjul, Dakar, and nearby areas.</p>
-
-            <div class="hero-actions" aria-label="Hero actions">
-              <a class="btn btn-primary" id="heroChat" href="#">Chat on WhatsApp</a>
-              <a class="btn btn-outline" href="#contact">Contact</a>
-            </div>
-          </div>
-
-          <div class="hero-media" aria-label="Product image">
-            <div class="phone-frame" style="aspect-ratio: 1 / 1; border-radius: 28px; width: 100%; max-width: 420px; box-sizing: border-box;">
-              <img src="products/watches/watch-ultra-2-2024-1.jpg?v=20260301-1" alt="Apple Watch Ultra 2" width="1345" height="1500" loading="eager" decoding="async" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-compact" aria-label="Introduction image">
-      <div class="container">
-        <div class="catalog-wrap" aria-label="Featured image">
-          <div class="phone-frame" style="aspect-ratio: 16 / 9; border-radius: 28px; width: 100%; max-width: 720px; margin-inline: auto; box-sizing: border-box;">
-            <img src="products/watches/watch-intro.png?v=20260301-1" alt="Apple Watch introduction" width="1200" height="630" loading="lazy" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <section class="storefront-hero" aria-labelledby="watch-title">
+      <h1 class="storefront-page-title" id="watch-title">Buy Apple Watch in Gambia</h1>
+      <video class="watch-ad" width="910" height="512" muted playsinline loop controls
+        preload="metadata" poster="%BASE_URL%products/watches/watch-collection.webp"
+        aria-label="Apple Watch collection showcase">
+        <source src="%BASE_URL%products/watches/watch-collection.mp4" type="video/mp4" />
+      </video>
+      <script type="module">
+        const watchAd = document.querySelector('.watch-ad');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          watchAd.play().catch(() => {
+            // The native play control is available when autoplay is blocked.
+          });
+        }
+      </script>
     </section>
 
     <section class="section" id="inventory" aria-label="Apple Watch inventory">
