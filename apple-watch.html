@@ -124,6 +124,7 @@
   <link rel="stylesheet" href="/site.css?v=20260301" />
   <style>
     .watch-ad {
+      pointer-events: none;
       display: block;
       width: min(100% - 20px, 910px);
       height: auto;
@@ -561,7 +562,7 @@
   <main id="top">
     <section class="storefront-hero" aria-labelledby="watch-title">
       <h1 class="storefront-page-title" id="watch-title">Buy Apple Watch in Gambia</h1>
-      <video class="watch-ad" width="910" height="512" muted playsinline loop controls
+      <video class="watch-ad" width="910" height="512" muted playsinline loop disablepictureinpicture
         preload="metadata" poster="%BASE_URL%products/watches/watch-collection.webp"
         aria-label="Apple Watch collection showcase">
         <source src="%BASE_URL%products/watches/watch-collection.mp4" type="video/mp4" />
@@ -570,7 +571,7 @@
         const watchAd = document.querySelector('.watch-ad');
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           watchAd.play().catch(() => {
-            // The native play control is available when autoplay is blocked.
+            // Keep the poster visible if the browser blocks autoplay.
           });
         }
       </script>
