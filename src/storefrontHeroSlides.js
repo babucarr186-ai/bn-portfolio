@@ -18,6 +18,18 @@ export const storefrontHeroSlides = [
     fit: 'contain',
   },
   {
+    id: 'iphone-showcase',
+    title: 'iPhone with Dynamic Island',
+    video: `${base}hero/iphone-dynamic-island.mp4`,
+    image: {
+      src: `${base}hero/iphone-dynamic-island.webp`,
+      alt: 'Purple iPhone with Dynamic Island',
+      width: 910,
+      height: 512,
+    },
+    theme: 'artwork',
+  },
+  {
     id: 'uncle-apple-store',
     linkImage: true,
     eyebrow: 'Now open at Aziz Mall',

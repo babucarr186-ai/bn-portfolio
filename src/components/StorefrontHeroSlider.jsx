@@ -149,11 +149,12 @@ export default function StorefrontHeroSlider() {
                   id={`${carouselId}-${slide.id}`}
                   className={`uas-hero__slide${isActive ? ' is-active' : ''}`}
                   aria-hidden={isActive ? 'false' : 'true'}
+                  data-slide={slide.id}
                   data-theme={slide.theme || 'silver'}
                 >
                   <div className="uas-hero__panel">
                     <div className="uas-hero__content">
-                      <div className="uas-hero__copy">
+                      {!slide.video && <div className="uas-hero__copy">
                         <div className="uas-hero__brand">
                           <img className="uas-hero__brandLogo" src={STORE_LOGO_SRC} alt="Uncle Apple Store" width="192" height="192" loading="eager" decoding="async" />
                           <span className="uas-hero__brandText">Uncle Apple Store</span>
@@ -168,7 +169,7 @@ export default function StorefrontHeroSlider() {
                             {slide.ctaLabel}
                           </a>
                         </div>
-                      </div>
+                      </div>}
 
                       {slide.linkImage && isActive && (
                         <a
@@ -201,6 +202,18 @@ export default function StorefrontHeroSlider() {
                               onLoad={() => handleImageLoad(index)}
                             />
                           </picture>
+                          {slide.video && isActive && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && (
+                            <video
+                              className="uas-hero__video"
+                              src={slide.video}
+                              poster={slide.image.src}
+                              autoPlay
+                              muted
+                              loop
+                              playsInline
+                              disablePictureInPicture
+                            />
+                          )}
                         </div>
                       </div>
                     </div>
