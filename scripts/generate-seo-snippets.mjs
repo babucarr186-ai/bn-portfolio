@@ -876,6 +876,62 @@ ${priceMarkup ? `              ${priceMarkup}${countdownMarkup}\n` : ''}        
 }
 
 
+async function writeImacPage() {
+  const available = macbooks.filter((product) =>
+    /\biMac\b/i.test(product.title) && !product.sold && !product.reserved &&
+    Number(product.stockRemaining ?? 1) > 0
+  );
+  const cards = available.map((product) => {
+    const href = '..' + getProductPath('macbooks', product);
+    const image = pickProductImages(product)[0];
+    const specs = [product.cpu, product.ram, product.storage, product.condition].filter(Boolean).join(' · ');
+    return `<article class="imac-card">
+      <a href="${escapeAttribute(href)}">
+        ${image ? `<img src="${escapeAttribute(image)}" alt="" width="560" height="360">` : ''}
+        <h2>${escapeHtml(product.title)}</h2>
+      </a>
+      <p>${escapeHtml(specs)}</p>
+      <strong>${escapeHtml(formatCurrency(product.price))}</strong>
+    </article>`;
+  });
+
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iMacs for Sale in The Gambia | Uncle Apple Store</title>
+  <meta name="description" content="Browse iMac desktops at Uncle Apple Store in Aziz Mall, Serrekunda. Compare photos, specifications and prices in dalasi.">
+  <link rel="canonical" href="${siteOrigin}/imac/">
+  <link rel="stylesheet" href="../site.css">
+  <script defer src="../referral.js"></script>
+  <style>
+    .imac-page { max-width: 64rem; margin: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem) 4rem; }
+    .imac-page nav { display: flex; flex-wrap: wrap; gap: 1.25rem; padding-bottom: 2rem; }
+    .imac-page h1 { margin-bottom: 1.5rem; }
+    .imac-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+    .imac-card { padding: 1rem; border: 1px solid #ddd; border-radius: 1rem; }
+    .imac-card img { display: block; width: 100%; height: auto; aspect-ratio: 14 / 9; object-fit: contain; }
+    .imac-card h2 { font-size: 1.15rem; margin: 1rem 0 .4rem; }
+    .imac-card p { margin: 0 0 .75rem; }
+    .imac-page footer { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <main class="imac-page">
+    <nav aria-label="Shop navigation"><a href="../">Uncle Apple Store</a><a href="../models/">Shop</a></nav>
+    <h1>iMacs for sale in The Gambia</h1>
+    <div class="imac-grid">${cards.join('\n') || '<p>We have no iMacs in stock at the moment.</p>'}</div>
+    <footer><a href="../contact/">Visit us at Aziz Mall, Serrekunda</a></footer>
+  </main>
+</body>
+</html>
+`;
+  const dir = resolve(projectRoot, 'public', 'imac');
+  await mkdir(dir, { recursive: true });
+  await writeFile(resolve(dir, 'index.html'), html, 'utf8');
+}
+
 async function writeShopSearchIndex() {
   const rows = [];
   for (const { key, products } of pageConfigs) {
@@ -960,6 +1016,7 @@ export async function generateSeoSnippets() {
 
   await generateProductPages();
   await writeShopSearchIndex();
+  await writeImacPage();
   // GitHub Pages ignores _redirects. Instant refresh pages also preserve old
   // product addresses on static hosts; Netlify serves the forced 301 instead.
   for (const [from, to] of Object.entries(redirects)) {
