@@ -178,4 +178,26 @@ export const accessories = [
       'products/accessories/premium-two-tone-apple-watch-band-case-set.jpeg?v=20260509-2',
     ],
   },
+  {
+    seoSlug: 'apple-40w-dynamic-power-adapter-60w-max-12',
+    listingDate: '2026-12-10',
+    title: 'Apple 40W Dynamic Power Adapter with 60W Max',
+    subtitle:
+      'Genuine Apple • USB-C • UK 3-pin plug • New in box • Cable sold separately • GMD 5,000',
+    kind: 'square',
+    price: 5000,
+    condition: 'Brand new',
+    color: 'White',
+    description:
+      'Genuine Apple 40W Dynamic Power Adapter with up to 60W maximum output. Compact USB-C charger with Dynamic Power and Adjustable Voltage Supply for efficient charging of compatible iPhone, iPad, MacBook Air, Apple Watch, and AirPods models. UK 3-pin plug suitable for use in The Gambia. Charging cable is sold separately.',
+    whatsAppMessage:
+      'Hi Uncle Apple! Is the genuine Apple 40W Dynamic Power Adapter with 60W Max available? New in box, UK 3-pin plug, USB-C, charger only. Price GMD 5,000.',
+    mediaFit: 'contain',
+    mediaPad: 10,
+    images: [
+      'products/accessories/apple-40w-dynamic-power-adapter-60w-max/apple-40w-dynamic-power-adapter-hero.jpeg?v=20261210-1',
+      'products/accessories/apple-40w-dynamic-power-adapter-60w-max/apple-40w-dynamic-power-adapter-plug.jpeg?v=20261210-1',
+      'products/accessories/apple-40w-dynamic-power-adapter-60w-max/apple-40w-dynamic-power-adapter-box.jpeg?v=20261210-1',
+    ],
+  },
 ];
