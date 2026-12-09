@@ -125,6 +125,7 @@ export const iphones = [
   },
   {
     seoSlug: 'iphone-14-pro-512gb-deep-purple-grade-a-battery-93-7',
+    featuredInTrending: true,
     title: 'iPhone 14 Pro',
     subtitle: 'Deep Purple • 512GB • Grade A • Battery 93% • Original box and charging cable • GMD 50,000',
     kind: 'phone',
