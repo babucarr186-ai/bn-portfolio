@@ -42,6 +42,7 @@ function initTrendingSection() {
   const pool = Array.isArray(products) ? products : [];
   const picks = getNewestListings(pool)
     .filter(({ product }) => !product?.sold)
+    .sort((a, b) => Number(Boolean(b.product.featuredInTrending)) - Number(Boolean(a.product.featuredInTrending)))
     .slice(0, 6);
   if (!picks.length) {
     mountEl.textContent = '';
