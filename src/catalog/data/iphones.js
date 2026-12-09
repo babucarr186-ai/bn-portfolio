@@ -233,6 +233,7 @@ const iphone11Red256GB = {
 
 const iphone11Green82 = {
   seoSlug: 'iphone-11-64gb-green-clean-good-battery-82',
+  useLocalPriceMetadata: true,
   title: 'iPhone 11',
   productTitle: 'iPhone 11 (64GB) - Green - Clean good condition - Battery 82%',
   subtitle: 'Green • 64GB • Clean good condition • Battery 82% • Box, charger, Lightning EarPods and cable • GMD 14,500',
@@ -265,6 +266,7 @@ const iphone11Green82 = {
 // Keep each seoSlug permanent, even when listings are reordered or edited.
 const iphone13PinkDecember = {
   "seoSlug": "iphone-13-pink-128gb-20261203",
+  useLocalPriceMetadata: true,
   "title": "iPhone 13",
   "productTitle": "iPhone 13 (128GB) – Pink – Grade A – Battery 86%",
   "subtitle": "Pink • 128GB • Grade A • Battery 86% • Original box and charging cable • GMD 26,000",

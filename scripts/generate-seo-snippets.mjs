@@ -464,14 +464,20 @@ function buildProductPageViewModel(config, product, schema) {
   const partsStatus = buildPartsStatus(product);
   const network = buildNetworkStatus(product);
   const faceIdStatus = buildFaceIdStatus(product, config);
-  const metaTitle = normalizeSpace(product?.seoMetaTitle || `${pageTitle} | Uncle Apple Store`);
+  const showLocalPrice = product.useLocalPriceMetadata
+    && schema.offers?.availability === 'https://schema.org/InStock'
+    && !product.reserved
+    && Number(product.stockRemaining ?? 1) > 0;
+  const localTitle = showLocalPrice ? `${product.title} ${storage} in The Gambia | ${formatCurrency(schema.offers.price)}` : '';
+  const localDescription = showLocalPrice ? `${color} ${product.title}, ${storage}, with ${batteryHealth} battery health. ${formatCurrency(schema.offers.price)} at Uncle Apple Store, Aziz Mall, Serrekunda.` : '';
+  const metaTitle = normalizeSpace(product?.seoMetaTitle || localTitle || `${pageTitle} | Uncle Apple Store`);
   const fallbackMetaDescription = buildGeneratedMetaDescription(product, config, {
     storage,
     batteryHealth,
     condition,
     partsStatus,
   });
-  const metaDescription = normalizeSpace(product?.seoMetaDescription || schema.description || fallbackMetaDescription);
+  const metaDescription = normalizeSpace(product?.seoMetaDescription || localDescription || schema.description || fallbackMetaDescription);
   const shortDescription = normalizeSpace(product?.shortDescription || product?.description || buildGeneratedShortDescription(product, config, {
     storage,
     batteryHealth,
