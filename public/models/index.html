@@ -132,13 +132,17 @@
           <label for="shop-query">Search products</label>
           <div class="shop-search-field">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-            <input id="shop-query" type="search" name="q" placeholder="Try iPhone 14 Pro or 128GB" autocomplete="off" enterkeyhint="search" aria-controls="shop-matches" />
+            <input id="shop-query" type="search" name="q" placeholder="Try iPhone 14 Pro or 128GB" autocomplete="off" enterkeyhint="search" aria-controls="shop-results" />
             <button type="button" id="shop-clear" hidden>Clear</button>
           </div>
         </form>
-        <div class="shop-results" hidden>
+        <div class="shop-results" id="shop-results" hidden>
           <p role="status" id="shop-status"></p>
           <ul id="shop-matches"></ul>
+          <section id="shop-accessories" hidden>
+            <h2 class="shop-browse-title">Matching accessories</h2>
+            <ul id="shop-accessory-matches"></ul>
+          </section>
         </div>
         <h2 class="shop-browse-title">Browse by category</h2>
         <div class="shop-grid">

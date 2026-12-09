@@ -3,6 +3,8 @@ const input = document.getElementById('shop-query');
 const clear = document.getElementById('shop-clear');
 const matches = document.getElementById('shop-matches');
 const status = document.getElementById('shop-status');
+const accessorySection = document.getElementById('shop-accessories');
+const accessoryMatches = document.getElementById('shop-accessory-matches');
 let catalog;
 
 function normalize(value) {
@@ -61,6 +63,8 @@ async function search() {
   clear.hidden = !input.value;
   matches.parentElement.hidden = !query;
   matches.replaceChildren();
+  accessoryMatches.replaceChildren();
+  accessorySection.hidden = true;
   status.textContent = '';
   if (!query) return;
   status.textContent = 'Searching…';
@@ -69,6 +73,19 @@ async function search() {
     if (input.value.trim() !== query) return;
     const words = normalize(query).split(' ').filter(Boolean);
     const found = words.length ? products.filter(product => words.every(word => product.searchText.includes(word))) : [];
+    const phoneModel = /^iphone\s*(\d+[a-z]?|xr|xs|x|se|air|duo)(?:\s*(pro max|pro|plus|mini|max))?$/i.exec(normalize(query));
+    if (phoneModel) {
+      const modelName = ['iPhone', phoneModel[1].toUpperCase(), phoneModel[2]?.replace(/\b\w/g, char => char.toUpperCase())].filter(Boolean).join(' ');
+      const phones = found.filter(product => product.href.startsWith('../p/iphones/') && normalize(product.title).startsWith(normalize(modelName)));
+      const accessories = found.filter(product => product.href.startsWith('../p/accessories/'));
+      status.textContent = phones.length
+        ? phones.length + (phones.length === 1 ? ' matching phone' : ' matching phones')
+        : `No ${modelName} currently listed.`;
+      matches.replaceChildren(...phones.map(resultCard));
+      accessoryMatches.replaceChildren(...accessories.map(resultCard));
+      accessorySection.hidden = !accessories.length;
+      return;
+    }
     status.textContent = found.length
       ? found.length + (found.length === 1 ? ' matching listing' : ' matching listings')
       : 'No available matches. Try another model or browse a category below.';
