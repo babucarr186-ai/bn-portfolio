@@ -545,7 +545,7 @@ function buildProductPageViewModel(config, product, schema) {
     authenticity && !hasTopic(authoredConditionReport, /\b(authenticity|original parts|parts status|parts)\b/i) ? `Authenticity: ${authenticity}` : '',
   ]);
 
-  const trustItems = uniqueText([
+  const trustItems = uniqueText(product?.trustItems || [
     'Genuine Apple devices from Germany',
     'Tested before sale',
     'Authenticity verified',
