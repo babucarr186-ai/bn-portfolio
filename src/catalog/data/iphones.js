@@ -323,4 +323,45 @@ const iphone13PinkDecember = {
   "mediaFit": "contain"
 };
 
-export const iphones = [iphone13PinkDecember, iphoneSE2022ProductRed, iphone18ProMax, ...currentIphones, iphone11Green, iphoneXRBlackOptions, iphoneDuoNightSky, iphone11Red256GB, iphone11Green82];
+const iphone14ProMaxDeepPurple256 = {
+  "seoSlug": "iphone-14-pro-max-256gb-deep-purple",
+  "useLocalPriceMetadata": true,
+  "title": "iPhone 14 Pro Max",
+  "productTitle": "iPhone 14 Pro Max 256GB – Deep Purple",
+  "subtitle": "Deep Purple • 256GB • Grade A • Battery 85% • GMD 45,000",
+  "kind": "phone",
+  "color": "Deep Purple",
+  "storage": "256GB",
+  "condition": "Used - Grade A",
+  "batteryHealth": "85%",
+  "price": 45000,
+  "sold": false,
+  "availability": "Available",
+  "stockRemaining": 1,
+  "listingDate": "2026-12-11",
+  "shortDescription": "Grade A iPhone 14 Pro Max 256GB in Deep Purple with 85% battery health. GMD 45,000 at Uncle Apple Store, Aziz Mall, The Gambia.",
+  "description": "This used iPhone 14 Pro Max has 256GB of storage, a Deep Purple finish and 85% battery health. It’s in Grade A condition with no visible signs of wear. The box, original Apple charger and charging cable are included. Visit Uncle Apple Store at Aziz Mall, Senegambia, to inspect it in person.",
+  "keyFeatures": [
+    "Genuine Apple device",
+    "6.7-inch Super Retina XDR display with ProMotion",
+    "A16 Bionic chip",
+    "48MP main camera"
+  ],
+  "conditionReport": [
+    "Grade A – no visible signs of wear",
+    "85% battery health",
+    "Box, original Apple charger and charging cable included"
+  ],
+  "whatsAppMessage": "Hi Uncle Apple Store, is the Deep Purple iPhone 14 Pro Max 256GB with 85% battery health still available for GMD 45,000?",
+  "images": [
+    "products/iphones/iphone-14-pro-max-256gb-deep-purple/front.jpg",
+    "products/iphones/iphone-14-pro-max-256gb-deep-purple/back.jpg",
+    "products/iphones/iphone-14-pro-max-256gb-deep-purple/charging-port.jpg",
+    "products/iphones/iphone-14-pro-max-256gb-deep-purple/camera.jpg",
+    "products/iphones/iphone-14-pro-max-256gb-deep-purple/lenses.jpg",
+    "products/iphones/iphone-14-pro-max-256gb-deep-purple/box.jpg"
+  ],
+  "mediaFit": "contain"
+};
+
+export const iphones = [iphone14ProMaxDeepPurple256, iphone13PinkDecember, iphoneSE2022ProductRed, iphone18ProMax, ...currentIphones, iphone11Green, iphoneXRBlackOptions, iphoneDuoNightSky, iphone11Red256GB, iphone11Green82];
