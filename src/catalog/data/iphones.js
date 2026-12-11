@@ -364,4 +364,37 @@ const iphone14ProMaxDeepPurple256 = {
   "mediaFit": "contain"
 };
 
-export const iphones = [iphone14ProMaxDeepPurple256, iphone13PinkDecember, iphoneSE2022ProductRed, iphone18ProMax, ...currentIphones, iphone11Green, iphoneXRBlackOptions, iphoneDuoNightSky, iphone11Red256GB, iphone11Green82];
+const iphone13ProMaxSierraBlue128 = {
+  "seoSlug": "iphone-13-pro-max-128gb-sierra-blue",
+  "useLocalPriceMetadata": true,
+  "title": "iPhone 13 Pro Max",
+  "productTitle": "iPhone 13 Pro Max 128GB – Sierra Blue",
+  "subtitle": "Sierra Blue • 128GB • Battery 85% • GMD 33,000",
+  "kind": "phone",
+  "color": "Sierra Blue",
+  "storage": "128GB",
+  "condition": "Used",
+  "batteryHealth": "85%",
+  "price": 33000,
+  "sold": false,
+  "availability": "Available",
+  "stockRemaining": 1,
+  "listingDate": "2026-12-11",
+  "shortDescription": "Used iPhone 13 Pro Max 128GB in Sierra Blue with 85% battery health. GMD 33,000 at Uncle Apple Store, Aziz Mall, The Gambia.",
+  "description": "This Sierra Blue iPhone 13 Pro Max has 128GB of storage and 85% battery health. Browse the photos for a closer look at the cameras, back and screen, or inspect it at Uncle Apple Store in Aziz Mall, Senegambia.",
+  "keyFeatures": [
+    "Genuine Apple device",
+    "6.7-inch Super Retina XDR display with ProMotion",
+    "A15 Bionic chip",
+    "Triple 12MP rear cameras"
+  ],
+  "whatsAppMessage": "Hi Uncle Apple Store, is the Sierra Blue iPhone 13 Pro Max 128GB with 85% battery health available for GMD 33,000?",
+  "images": [
+    "products/iphones/iphone-13-pro-max-128gb-sierra-blue/angled.jpg",
+    "products/iphones/iphone-13-pro-max-128gb-sierra-blue/back.jpg",
+    "products/iphones/iphone-13-pro-max-128gb-sierra-blue/box.jpg"
+  ],
+  "mediaFit": "contain"
+};
+
+export const iphones = [iphone13ProMaxSierraBlue128, iphone14ProMaxDeepPurple256, iphone13PinkDecember, iphoneSE2022ProductRed, iphone18ProMax, ...currentIphones, iphone11Green, iphoneXRBlackOptions, iphoneDuoNightSky, iphone11Red256GB, iphone11Green82];

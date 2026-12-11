@@ -231,7 +231,7 @@ function pickProductImages(product) {
       .filter(Boolean)
       .map((image) => image.replace(/\?.*$/, ''))
       .map(toAbsoluteUrl),
-  ).slice(0, 8);
+  );
 }
 
 function schemaConditionUrl(product) {
@@ -643,7 +643,9 @@ function buildProductPageHtml(config, product) {
     ? `<p role="timer" data-offer-expires="${escapeAttribute(viewModel.offerExpiresAt)}" data-regular-price="${escapeAttribute(viewModel.originalPriceText)}" data-regular-message="${escapeAttribute(viewModel.regularWhatsAppMessage)}" style="font-weight:750;color:#b42318;font-variant-numeric:tabular-nums">24-hour offer</p>`
     : '';
   const galleryMarkup = galleryImages.length > 1
-    ? `<div class="product-thumb-row">${galleryImages.slice(0, 4).map((image, imageIndex) => `<div class="product-thumb"><img src="${escapeAttribute(image)}" alt="${escapeAttribute(`${viewModel.pageTitle} view ${imageIndex + 1}`)}" width="300" height="300" loading="lazy" decoding="async" /></div>`).join('')}</div>`
+    ? `<div class="product-thumb-row">${galleryImages.map((image, imageIndex) => `<button type="button" class="product-thumb" aria-label="Show photo ${imageIndex + 1}" aria-pressed="${imageIndex === 0}"><img src="${escapeAttribute(image)}" alt="${escapeAttribute(`${viewModel.pageTitle} view ${imageIndex + 1}`)}" width="300" height="300" loading="lazy" decoding="async" /></button>`).join('')}</div>
+      <div class="photo-controls"><button type="button" data-photo-step="-1" aria-label="Previous photo">‹</button><output>1 / ${galleryImages.length}</output><button type="button" data-photo-step="1" aria-label="Next photo">›</button></div>
+      <script src="/product-gallery.js" defer></script>`
     : '';
 
   return `<!doctype html>
@@ -760,6 +762,15 @@ function buildProductPageHtml(config, product) {
       .product-spec-table th,.product-spec-table td{display:table-cell;padding:9px 6px;font-size:.78rem;overflow-wrap:anywhere}
       .product-spec-table th{width:38%;letter-spacing:0}
     }` : ''}
+    .product-media-card{min-width:0;grid-template-columns:minmax(0,1fr);align-content:start}
+    .product-thumb-row{position:relative;display:flex;gap:8px;overflow-x:auto;padding:3px;scrollbar-width:thin}
+    .product-thumb{flex:0 0 72px;min-width:0;cursor:pointer;padding:4px}
+    .product-thumb[aria-pressed=true]{border-color:#1465bf;box-shadow:0 0 0 1px #1465bf}
+    .photo-controls{display:flex;align-items:center;justify-content:center;gap:16px}
+    .photo-controls output{font:500 14px system-ui;font-variant-numeric:tabular-nums}
+    .photo-controls button{width:44px;height:44px;border-radius:50%;border:1px solid #d5dbe2;background:white;color:#182230;font:26px/1 system-ui;cursor:pointer}
+    .photo-controls button:hover,.product-thumb:hover{background:#edf4ff}
+    .product-media-card button:focus-visible{outline:2px solid #154982;outline-offset:1px}
   </style>
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>
