@@ -1,5 +1,24 @@
 export const watches = [
   {
+    seoSlug: 'apple-watch-series-8-45mm-product-red',
+    title: 'Apple Watch Series 8 (45mm) (PRODUCT)RED',
+    listingDate: '2026-12-20',
+    subtitle: '45mm • (PRODUCT)RED • Very good condition • Original box and charger • GMD 14,000',
+    shortDescription: 'Very good condition with original box and charger. Image for illustration.',
+    longDescription: 'Used Apple Watch Series 8 (45mm) in (PRODUCT)RED, in very good condition. Includes the original box and charger. Image for illustration; it does not show the actual unit.',
+    description: 'Used Apple Watch Series 8 (45mm) in (PRODUCT)RED, in very good condition. Includes the original box and charger. Image for illustration; it does not show the actual unit.',
+    kind: 'square',
+    condition: 'Very good',
+    price: 14000,
+    stockRemaining: 1,
+    keyFeatures: ['Genuine Apple device', '45mm (PRODUCT)RED aluminium case', 'Original box and charger included'],
+    whatsAppMessage: 'Hi Uncle Apple! Is the Apple Watch Series 8 (45mm) (PRODUCT)RED with original box and charger still available for GMD 14,000?',
+    ctaText: 'Confirm availability and ask for photos of the actual watch before buying. The Gambia: +220 83 301 3139. WhatsApp Germany: +49 1567 9652076.',
+    mediaFit: 'contain',
+    mediaPad: 14,
+    images: ['products/watches/apple-watch-series-8-45mm-product-red/watch-red.jpg'],
+  },
+  {
     seoSlug: 'premium-two-tone-apple-watch-band-case-set-1',
     title: 'Premium Two-Tone Apple Watch Band + Case Set',
     subtitle:
