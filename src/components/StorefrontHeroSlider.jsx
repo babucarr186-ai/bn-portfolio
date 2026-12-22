@@ -14,6 +14,79 @@ function ArrowIcon({ direction }) {
   );
 }
 
+function HeroVideo({ slide, swipedRef }) {
+  const videoRef = useRef(null);
+  const [status, setStatus] = useState('waiting');
+
+  function playVideo() {
+    const video = videoRef.current;
+    if (!video || video.error) return;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.play().catch(() => {
+      if (video.paused) setStatus(video.error ? 'failed' : 'blocked');
+    });
+  }
+
+  useEffect(() => {
+    const video = videoRef.current;
+    // Some mobile browsers leave play() pending instead of rejecting it.
+    const timer = window.setTimeout(() => {
+      setStatus((current) => current === 'waiting' ? 'blocked' : current);
+    }, 1500);
+    // The active slide mounts offscreen before the carousel moves it into view.
+    let observer;
+    if (window.IntersectionObserver) {
+      observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) playVideo();
+        else video.pause();
+      });
+      observer.observe(video);
+    } else {
+      playVideo();
+    }
+    return () => {
+      window.clearTimeout(timer);
+      observer?.disconnect();
+    };
+  }, []);
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        className="uas-hero__video"
+        style={{ opacity: status === 'playing' ? 1 : 0 }}
+        src={slide.video}
+        poster={slide.image.src}
+        muted
+        loop
+        playsInline
+        disablePictureInPicture
+        aria-hidden="true"
+        onPlaying={() => setStatus('playing')}
+        onPause={(event) => setStatus(event.currentTarget.error ? 'failed' : 'blocked')}
+        onError={() => setStatus('failed')}
+      />
+      {status === 'blocked' && (
+        <button
+          type="button"
+          className="uas-hero__play"
+          aria-label={`Play video: ${slide.title}`}
+          onClick={(event) => {
+            if (!event.detail || !swipedRef.current) playVideo();
+          }}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7 3v18l14-9z" />
+          </svg>
+        </button>
+      )}
+    </>
+  );
+}
+
 export default function StorefrontHeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -183,7 +256,7 @@ export default function StorefrontHeroSlider() {
                         />
                       )}
 
-                      <div className="uas-hero__mediaWrap" aria-hidden="true">
+                      <div className="uas-hero__mediaWrap" aria-hidden={!slide.video}>
                         <div className="uas-hero__mediaGlow" />
                         <div className="uas-hero__mediaStage">
                           <picture>
@@ -203,16 +276,7 @@ export default function StorefrontHeroSlider() {
                             />
                           </picture>
                           {slide.video && isActive && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && (
-                            <video
-                              className="uas-hero__video"
-                              src={slide.video}
-                              poster={slide.image.src}
-                              autoPlay
-                              muted
-                              loop
-                              playsInline
-                              disablePictureInPicture
-                            />
+                            <HeroVideo slide={slide} swipedRef={swipedRef} />
                           )}
                         </div>
                       </div>

@@ -228,6 +228,10 @@ self.addEventListener('fetch', (event) => {
   // Only handle same-origin requests.
   if (url.origin !== self.location.origin) return;
 
+  // Let the browser handle media streaming. A cached 200 response cannot
+  // satisfy Safari's byte-range requests, and Cache.put rejects 206 responses.
+  if (request.destination === 'video' || request.headers.has('range') || url.pathname.endsWith('.mp4')) return;
+
   // Always bypass SW caching for the SW script + registration helper.
   // This prevents the "old pwa-register.js keeps the old SW alive" loop.
   if (url.pathname.endsWith('/service-worker.js') || url.pathname.endsWith('/pwa-register.js')) {

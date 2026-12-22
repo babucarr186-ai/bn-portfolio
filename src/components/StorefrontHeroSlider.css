@@ -265,3 +265,19 @@
   object-fit: contain;
   pointer-events: none;
 }
+.uas-hero__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  background: rgba(0,0,0,.68);
+  color: #fff;
+  cursor: pointer;
+}
+.uas-hero__play:focus-visible { outline: 3px solid white; outline-offset: 3px; }
