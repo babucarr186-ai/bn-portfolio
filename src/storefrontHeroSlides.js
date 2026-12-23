@@ -20,7 +20,7 @@ export const storefrontHeroSlides = [
   {
     id: 'iphone-showcase',
     title: 'iPhone with Dynamic Island',
-    video: `${base}hero/iphone-dynamic-island.mp4`,
+    video: `${base}hero/iphone-dynamic-island.mp4?v=mobile-20261223`,
     image: {
       src: `${base}hero/iphone-dynamic-island.webp`,
       alt: 'Purple iPhone with Dynamic Island',
