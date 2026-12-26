@@ -397,4 +397,69 @@ const iphone13ProMaxSierraBlue128 = {
   "mediaFit": "contain"
 };
 
-export const iphones = [iphone13ProMaxSierraBlue128, iphone14ProMaxDeepPurple256, iphone13PinkDecember, iphoneSE2022ProductRed, iphone18ProMax, ...currentIphones, iphone11Green, iphoneXRBlackOptions, iphoneDuoNightSky, iphone11Red256GB, iphone11Green82];
+const iphone14ProMaxSpaceBlack256 = {
+  seoSlug: 'iphone-14-pro-max-256gb-space-black',
+  useLocalPriceMetadata: true,
+  title: 'iPhone 14 Pro Max',
+  productTitle: 'iPhone 14 Pro Max 256GB - Space Black',
+  seoMetaTitle: 'iPhone 14 Pro Max 256GB Space Black in The Gambia | GMD 48,000',
+  seoMetaDescription: 'Used iPhone 14 Pro Max 256GB in Space Black with 96% battery health, original box and original charger. GMD 48,000 at Uncle Apple Store, Aziz Mall, Serrekunda.',
+  subtitle: 'Space Black • 256GB • Used • Battery 96% • Original box and charger • GMD 48,000',
+  kind: 'phone',
+  color: 'Space Black',
+  storage: '256GB',
+  condition: 'Used',
+  batteryHealth: '96%',
+  price: 48000,
+  sold: false,
+  availability: 'Available',
+  stockRemaining: 1,
+  listingDate: '2026-12-26',
+  authenticity: 'Parts history: confirm in store',
+  networkStatus: 'Confirm in store',
+  faceIdStatus: 'Confirm in store',
+  shortDescription: 'Used iPhone 14 Pro Max in Space Black with 256GB storage and 96% battery health. Original box and original charger included. GMD 48,000.',
+  description: 'This used iPhone 14 Pro Max has 256GB of storage, a Space Black finish and 96% battery health. It includes the original box and original charger. The three photos show the device from the front and back with its box. Visit Uncle Apple Store at Aziz Mall, Serrekunda, to inspect it and confirm condition and functions before payment.',
+  productHighlights: [
+    'Space Black finish',
+    '256GB storage',
+    '96% battery health',
+    'Used condition',
+    'Original box and original charger included',
+  ],
+  keyFeatures: [
+    'Genuine Apple device',
+    '6.7-inch Super Retina XDR display with ProMotion',
+    'A16 Bionic chip',
+    '48MP main camera',
+    'Dynamic Island',
+  ],
+  conditionReport: [
+    'Used condition',
+    'Battery health: 96%',
+    'Original box and original charger included',
+    'Inspect cosmetic condition, parts history and device functions in store',
+  ],
+  trustItems: [
+    'Actual device photos',
+    'Clear battery health and accessory details',
+    'Inspect the device in store',
+    'Confirm the exact device on WhatsApp before payment',
+  ],
+  trustChecks: [
+    'Actual device photos',
+    '96% battery health',
+    'Original box and original charger included',
+    'Confirm parts history and device functions in store',
+  ],
+  ctaText: 'Chat on WhatsApp to confirm availability and arrange inspection before payment. For local enquiries in The Gambia: +220 83 301 3139.',
+  whatsAppMessage: 'Hi Uncle Apple Store, is the Space Black iPhone 14 Pro Max 256GB with 96% battery health, original box and original charger still available for GMD 48,000?',
+  images: [
+    'products/iphones/iphone-14-pro-max-256gb-space-black/front-box.webp',
+    'products/iphones/iphone-14-pro-max-256gb-space-black/screen-off-box.webp',
+    'products/iphones/iphone-14-pro-max-256gb-space-black/rear-box.webp',
+  ],
+  mediaFit: 'contain',
+};
+
+export const iphones = [iphone13ProMaxSierraBlue128, iphone14ProMaxDeepPurple256, iphone13PinkDecember, iphoneSE2022ProductRed, iphone18ProMax, ...currentIphones, iphone11Green, iphoneXRBlackOptions, iphoneDuoNightSky, iphone11Red256GB, iphone11Green82, iphone14ProMaxSpaceBlack256];
