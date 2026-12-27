@@ -462,4 +462,59 @@ const iphone14ProMaxSpaceBlack256 = {
   mediaFit: 'contain',
 };
 
-export const iphones = [iphone13ProMaxSierraBlue128, iphone14ProMaxDeepPurple256, iphone13PinkDecember, iphoneSE2022ProductRed, iphone18ProMax, ...currentIphones, iphone11Green, iphoneXRBlackOptions, iphoneDuoNightSky, iphone11Red256GB, iphone11Green82, iphone14ProMaxSpaceBlack256];
+const iphone13Blue128 = {
+  seoSlug: 'iphone-13-128gb-blue-83',
+  useLocalPriceMetadata: true,
+  title: 'iPhone 13',
+  productTitle: 'iPhone 13 128GB - Blue',
+  seoMetaTitle: 'iPhone 13 128GB Blue in The Gambia | GMD 23,000',
+  seoMetaDescription: 'Used iPhone 13 128GB in Blue with 83% battery health, fully tested and charging cable included. GMD 23,000 at Uncle Apple Store, Aziz Mall, Serrekunda.',
+  subtitle: 'Blue • 128GB • Used • Battery 83% • Fully tested • Charging cable • GMD 23,000',
+  kind: 'phone',
+  color: 'Blue',
+  storage: '128GB',
+  condition: 'Used',
+  batteryHealth: '83%',
+  price: 23000,
+  sold: false,
+  availability: 'Available',
+  stockRemaining: 1,
+  listingDate: '2026-12-27',
+  authenticity: 'Parts history: confirm in store',
+  networkStatus: '5G capable; SIM lock status: confirm in store',
+  faceIdStatus: 'Confirm in store',
+  shortDescription: 'Fully tested used iPhone 13 128GB in Blue, with 83% battery health and charging cable included. GMD 23,000.',
+  description: 'This fully tested used iPhone 13 has 128GB storage, a Blue finish and 83% battery health. Includes the phone and charging cable only. The three photos show the actual device from the front, back and side. Visit Uncle Apple Store at Aziz Mall to inspect the device before payment.',
+  productHighlights: ['Blue finish', '128GB storage', '83% battery health', 'Fully tested', 'Phone and charging cable included'],
+  keyFeatures: ['Genuine Apple device', '6.1-inch Super Retina XDR OLED display', 'A15 Bionic chip', 'Dual 12MP rear cameras', '5G support', 'MagSafe charging support'],
+  conditionReport: ['Used condition', 'Battery health: 83%', 'Fully tested', 'Phone and charging cable included', 'Inspect cosmetic condition and confirm parts history in store'],
+  trustItems: ['Actual device photos', 'Fully tested', 'Clear battery health and accessory details', 'Inspect the device in store'],
+  trustChecks: ['Actual device photos', 'Fully tested', '83% battery health', 'Phone and charging cable included'],
+  ctaText: 'Chat on WhatsApp to confirm availability and arrange inspection before payment. For local enquiries in The Gambia: +220 83 301 3139.',
+  whatsAppMessage: 'Hi Uncle Apple Store, is the Blue iPhone 13 128GB with 83% battery health and charging cable still available for GMD 23,000?',
+  images: [
+    'products/iphones/iphone-13-128gb-blue-83/back.webp',
+    'products/iphones/iphone-13-128gb-blue-83/front.webp',
+    'products/iphones/iphone-13-128gb-blue-83/side.webp',
+  ],
+  mediaFit: 'contain',
+};
+
+export const iphones = [iphone13ProMaxSierraBlue128, iphone14ProMaxDeepPurple256, iphone13PinkDecember, iphoneSE2022ProductRed, iphone18ProMax, ...currentIphones, iphone11Green, iphoneXRBlackOptions, iphoneDuoNightSky, iphone11Red256GB, iphone11Green82, iphone14ProMaxSpaceBlack256, iphone13Blue128].map((product) => {
+  const discountedIphone13Slugs = new Set([
+    'iphone-13-pink-128gb-20261203',
+    'iphone-13-128gb-starlight-used-excellent-battery-86-20',
+    'iphone-13-128gb-pink-used-like-new-battery-85-22',
+    'iphone-13-128gb-starlight-used-almost-new-battery-81-23',
+  ]);
+  if (!discountedIphone13Slugs.has(product.seoSlug) || product.sold || product.reserved || Number(product.stockRemaining ?? 1) <= 0 || product.price !== 26000) return product;
+  const originalPrice = product.price;
+  const price = Math.round(originalPrice * 0.95);
+  const replacePrice = (value) => typeof value === 'string' ? value.replaceAll('GMD 26,000', 'GMD 24,700') : value;
+  const discounted = { ...product, price, originalPrice, discountPercent: 5 };
+  for (const field of ['subtitle', 'description', 'shortDescription', 'longDescription', 'seoMetaTitle', 'seoMetaDescription', 'whatsAppMessage', 'ctaText']) {
+    if (typeof discounted[field] === 'string') discounted[field] = replacePrice(discounted[field]);
+  }
+  if (!discounted.whatsAppMessage) discounted.whatsAppMessage = `Hi Uncle Apple Store, is the ${product.color} iPhone 13 128GB with ${product.batteryHealth} battery health available for GMD 24,700?`;
+  return discounted;
+});
