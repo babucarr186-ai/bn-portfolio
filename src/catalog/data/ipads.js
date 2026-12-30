@@ -214,17 +214,20 @@ export const ipads = [
   {
     seoSlug: 'ipad-10th-generation-64gb-silver-wi-fi-2',
     title: 'iPad (10th generation) - 64GB - Silver (Wi‑Fi)',
-    subtitle: 'Used • 64GB • Wi‑Fi • Silver • GMD 25,000',
+    subtitle: 'Used • 64GB • Wi‑Fi • Silver • Sold',
     kind: 'square',
-    price: 25000,
+    price: null,
+    sold: true,
+    stockRemaining: 0,
+    availability: 'Sold out',
     description:
-      'Smooth performance for school, work, and everyday use.',
+      'Smooth performance for school, work, and everyday use. This unit has been sold. Browse available iPads at Uncle Apple Store.',
     images: [
       'products/ipads/ipad-10th-gen-used/ipad-10th-gen-used-1.jpeg',
       'products/ipads/ipad-10th-gen-used/ipad-10th-gen-used-2.jpeg',
     ],
     whatsAppMessage:
-      'Hi Uncle Apple! Is this available: iPad (10th generation) - 64GB, Silver (Wi‑Fi), used. Price GMD 25,000. In The Gambia.',
+      'Hi Uncle Apple! I saw the sold Silver iPad (10th generation), 64GB Wi-Fi. Please show me similar available iPads.',
   },
   {
     seoSlug: 'ipad-air-2020-64gb-space-gray-3',
