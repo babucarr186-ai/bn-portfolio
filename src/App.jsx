@@ -508,7 +508,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        © 2026 {STORE_NAME} · {STORE_LOCATION}
+        © 2027 {STORE_NAME} · {STORE_LOCATION}
       </footer>
     </div>
   );

@@ -1,0 +1,61 @@
+.ua-new-year {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  pointer-events: none;
+  overflow: hidden;
+  overflow: clip;
+}
+.ua-new-year__card {
+  position: absolute;
+  top: clamp(120px, 28vh, 300px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(390px, calc(100% - 32px));
+  box-sizing: border-box;
+  padding: 18px 22px;
+  color: #fffaf0;
+  background: #191714;
+  border: 1px solid #d6a64f;
+  border-radius: 20px;
+  box-shadow: 0 10px 32px rgba(0,0,0,.24);
+  text-align: center;
+  font: inherit;
+}
+.ua-new-year__card strong {
+  display: block;
+  font-size: clamp(19px, 5vw, 25px);
+  color: #f4d18c;
+  line-height: 1.15;
+}
+.ua-new-year__card p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #fffaf0;
+}
+.ua-new-year__confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ua-new-year__confetti i {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: 7px;
+  height: 11px;
+  background: var(--color);
+  border-radius: 2px;
+  opacity: 0;
+  animation: ua-new-year-fall 3.2s var(--delay) ease-in forwards;
+}
+@keyframes ua-new-year-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  8% { opacity: .9; }
+  75% { opacity: .85; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 100vh, 0) rotate(var(--rotation)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ua-new-year__confetti { display: none; }
+}
