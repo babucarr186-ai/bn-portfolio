@@ -8,6 +8,10 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://uncleapplestore.com/imac/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://uncleapplestore.com/macbook.html</loc>
     <priority>0.8</priority>
   </url>
